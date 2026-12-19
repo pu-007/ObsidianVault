@@ -1,0 +1,13 @@
+{
+  "defaultFolders": "",
+  "defaultFileTypes": "",
+  "excludedFolders": "",
+  "excludeSubfolders": false,
+  "excludedFileTypes": "png, jpg, jpeg, gif, svg, bmp, webp, html, md, vimrc, json",
+  "deleteOption": "trash",
+  "showLogs": true,
+  "ribbonIcon": true,
+  "language": "zh",
+  "trashCleanupEnabled": true,
+  "trashCleanupDays": 60
+}

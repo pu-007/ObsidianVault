@@ -1,0 +1,20 @@
+{
+  "showLineNumber": true,
+  "vimMode": true,
+  "promptDelete": false,
+  "showUnsupportedFiles": true,
+  "attachmentFolderPath": "./附件",
+  "alwaysUpdateLinks": true,
+  "trashOption": "system",
+  "uriCallbacks": true,
+  "userIgnoreFilters": [
+    ".git"
+  ],
+  "pdfExportSettings": {
+    "includeName": true,
+    "pageSize": "A4",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  }
+}

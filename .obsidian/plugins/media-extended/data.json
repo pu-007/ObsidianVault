@@ -1,0 +1,12 @@
+{
+  "__VERSION__": 2,
+  "release.previous-version": "4.2.13",
+  "playback.track.default-enabled": true,
+  "playback.track.folder-path": null,
+  "note.embed.load-strategy": "play",
+  "link.hosted-prefer": "browser",
+  "note.template.screenshot-embed": "{{TITLE}}{{DURATION}}|500",
+  "media-lib.folder-path": ".media-lib",
+  "media-lib.auto-import": true,
+  "host.bilibili.disable-danmaku": true
+}

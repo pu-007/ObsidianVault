@@ -1,0 +1,9 @@
+{
+  "cssTheme": "Minimal",
+  "interfaceFontFamily": "JetXW",
+  "textFontFamily": "JetXW",
+  "monospaceFontFamily": "JetXW",
+  "baseFontSizeAction": true,
+  "accentColor": "#689d6a",
+  "showRibbon": true
+}

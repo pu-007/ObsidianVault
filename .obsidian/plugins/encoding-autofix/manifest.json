@@ -1,0 +1,10 @@
+{
+  "id": "encoding-autofix",
+  "name": "Encoding Auto-Fix",
+  "version": "1.2.0",
+  "minAppVersion": "1.0.0",
+  "description": "Detects non-UTF-8 files (UTF-16 LE/BE, UTF-8 BOM, EUC-KR/CP949) and rewrites them as clean UTF-8, preventing Korean/CJK text corruption. Catches files from external sync tools on create, rename, and periodic scan. Includes manual convert commands.",
+  "author": "kathar0s",
+  "authorUrl": "https://github.com/kathar0s",
+  "isDesktopOnly": false
+}

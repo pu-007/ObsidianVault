@@ -1,0 +1,128 @@
+body.material-file-tree-theme-enabled {
+  --mfti-icon-size: 16px;
+  --mfti-icon-opacity: 1;
+  --mfti-icon-gap: 6px;
+}
+
+body.material-file-tree-theme-enabled .workspace-leaf-content[data-type="file-explorer"] .mfti-title-decorated {
+  min-width: 0;
+}
+
+body.material-file-tree-theme-enabled .workspace-leaf-content[data-type="file-explorer"] .mfti-title-decorated .nav-file-title-content,
+body.material-file-tree-theme-enabled .workspace-leaf-content[data-type="file-explorer"] .mfti-title-decorated .nav-folder-title-content {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.material-file-tree-theme-enabled .workspace-leaf-content[data-type="file-explorer"] .mfti-folder-decorated .nav-folder-title-content {
+  margin-inline-start: 4px;
+}
+
+body.material-file-tree-theme-enabled .workspace-leaf-content[data-type="file-explorer"] .mfti-row-icon {
+  align-items: center;
+  display: inline-flex;
+  height: var(--mfti-icon-size);
+  justify-content: center;
+  margin-inline-end: var(--mfti-icon-gap);
+  min-width: var(--mfti-icon-size);
+  opacity: var(--mfti-icon-opacity);
+  pointer-events: none;
+  vertical-align: text-bottom;
+  width: var(--mfti-icon-size);
+}
+
+body.material-file-tree-theme-enabled .workspace-leaf-content[data-type="file-explorer"] .mfti-row-icon img {
+  display: block;
+  height: var(--mfti-icon-size);
+  max-height: var(--mfti-icon-size);
+  max-width: var(--mfti-icon-size);
+  width: var(--mfti-icon-size);
+}
+
+body.material-file-tree-theme-enabled .workspace-leaf-content[data-type="file-explorer"] .nav-folder-title :is(.collapse-icon, .nav-folder-collapse-indicator) {
+  align-items: center !important;
+  color: var(--nav-collapse-icon-color, var(--text-muted));
+  display: inline-flex !important;
+  flex: 0 0 16px;
+  height: 16px;
+  justify-content: center;
+  opacity: 1 !important;
+  overflow: visible;
+  position: relative;
+  width: 16px;
+}
+
+body.material-file-tree-theme-enabled .workspace-leaf-content[data-type="file-explorer"] .nav-folder-title :is(.collapse-icon, .nav-folder-collapse-indicator) svg {
+  opacity: 0 !important;
+}
+
+body.material-file-tree-theme-enabled .workspace-leaf-content[data-type="file-explorer"] .nav-folder-title :is(.collapse-icon, .nav-folder-collapse-indicator)::before {
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid currentColor;
+  border-top: 4px solid transparent;
+  content: "";
+  display: block !important;
+  height: 0;
+  left: 50%;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center;
+  width: 0;
+}
+
+body.material-file-tree-theme-enabled .workspace-leaf-content[data-type="file-explorer"] .nav-folder.is-collapsed > .nav-folder-title :is(.collapse-icon, .nav-folder-collapse-indicator)::before {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+body.material-file-tree-theme-enabled.mfti-icon-grayscale .workspace-leaf-content[data-type="file-explorer"] .mfti-row-icon img {
+  filter: grayscale(1);
+}
+
+body.material-file-tree-theme-enabled .workspace-leaf-content[data-type="file-explorer"] .mfti-extension {
+  color: inherit;
+  pointer-events: none;
+}
+
+body.material-file-tree-theme-enabled.mfti-hide-native-file-tags .workspace-leaf-content[data-type="file-explorer"] .nav-file-tag {
+  display: none;
+}
+
+.mfti-resource-status {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+}
+
+.mfti-resource-status strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.mfti-resource-status.is-ready {
+  border-color: var(--color-green);
+}
+
+.mfti-resource-status.is-missing {
+  border-color: var(--color-orange);
+}
+
+.mfti-settings-heading {
+  margin-top: 18px;
+}
+
+.mfti-more-settings {
+  border-top: 1px solid var(--background-modifier-border);
+  margin-top: 18px;
+  padding-top: 10px;
+}
+
+.mfti-more-settings > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+}

@@ -1,0 +1,11 @@
+{
+  "id": "image-converter",
+  "name": "Image Converter",
+  "version": "1.5.16",
+  "minAppVersion": "1.13.6",
+  "description": "Convert, compress, resize, annotate, markup, draw, crop, rotate, flip, align images directly in Obsidian. Drag-resize, rename with variables, batch process. WEBP, JPG, PNG, HEIC, TIF.",
+  "author": "xRyul",
+  "authorUrl": "https://github.com/xryul",
+  "isDesktopOnly": false,
+  "fundingUrl": "https://ko-fi.com/xryul"
+}

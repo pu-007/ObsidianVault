@@ -1,0 +1,4022 @@
+/* go beyond the line width */
+/* .markdown-reading-view img,
+.markdown-source-view img,
+.internal-embed.image-embed {
+    max-width: 100%;
+    height: auto;
+} */
+
+/* Preserve image dimensions - with consideration for Image Gallery plugin*/
+/* .markdown-reading-view img[style*="width"]:not(.grid-item img),
+.markdown-source-view img[style*="width"]:not(.grid-item img) {
+    height: auto !important;
+} */
+
+/* --- Image Converter Settings --- */
+
+/* Failsafe: when native image selection is disabled, keep Obsidian's default
+ * Live Preview image focus affordances hidden even if focus slips through for a frame.
+ */
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.image-embed:focus-within,
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.internal-embed.image-embed:focus-within {
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.image-embed:focus-within
+	.edit-block-button,
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.internal-embed.image-embed:focus-within
+	.edit-block-button {
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+
+/* Obsidian 1.13 moved image controls into an always-present toolbar that is
+ * revealed on hover. Hide the whole native toolbar so it cannot overlap the
+ * plugin's resize handles or receive pointer input.
+ */
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.image-embed
+	.embed-actions,
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.internal-embed.image-embed
+	.embed-actions {
+	display: none !important;
+	pointer-events: none !important;
+}
+
+/* The native image-reveal tooltip is absolutely positioned and escapes Obsidian's
+ * fixed-height table row. The Markdown link is the useful part of edit mode here.
+ */
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.cm-table-widget
+	.cm-image-reveal-tooltip {
+	display: none !important;
+	pointer-events: none !important;
+}
+
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.image-embed
+	.image-wrapper::after,
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.internal-embed.image-embed
+	.image-wrapper::after {
+	content: none !important;
+	box-shadow: none !important;
+}
+
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.image-embed
+	.image-resize-corner,
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.internal-embed.image-embed
+	.image-resize-corner {
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.image-embed:focus-within
+	.image-resize-corner::after,
+body.image-converter-disable-native-image-selection:not(.is-mobile)
+	.markdown-source-view
+	.internal-embed.image-embed:focus-within
+	.image-resize-corner::after {
+	opacity: 0 !important;
+}
+/*
+ * Drop/paste: the row that picks the five presets. A segmented control with a segment per
+ * category, then that category's description, preset cards and form. Obsidian lays a setting row
+ * out as a name beside a control, so this row stacks its parts instead.
+ *
+ * The row is a shaded panel inside the card, headed by the global preset picker, so the preset
+ * and everything it sets read as one block. Mixing toward the text colour lightens it in dark themes and darkens it in
+ * light ones. Its margin and padding add up to the card's own padding, so its content lines up
+ * with the rows around it, and its edges replace the separators above and below it. The selectors
+ * name the settings group, to win over the padding and background Obsidian gives its rows.
+ */
+.setting-group .setting-items > .setting-item.image-converter-preset-tabs-row {
+	--image-converter-preset-panel: color-mix(in oklch, var(--setting-items-background), var(--text-normal) 5%);
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--size-4-3);
+	margin-inline: var(--size-4-2);
+	padding: var(--size-4-3);
+	border-radius: var(--radius-m);
+	background-color: var(--image-converter-preset-panel);
+}
+
+/*
+ * The panel is the group's first row, so space it from the card's top edge as its margins do at the
+ * sides. The card pads instead of the panel, because a top margin would collapse through the card.
+ */
+.setting-group .setting-items:has(> .setting-item.image-converter-preset-tabs-row:first-child) {
+	padding-top: var(--size-4-2);
+}
+
+.setting-group .setting-items > .setting-item.image-converter-preset-tabs-row::before,
+.setting-group .setting-items > .setting-item.image-converter-preset-tabs-row + .setting-item::before {
+	content: none;
+}
+
+/* Obsidian spaces a row's first part from its control; here each part spans the row */
+.setting-item.image-converter-preset-tabs-row > * {
+	margin: 0;
+}
+
+/*
+ * The global preset header: the picker and, while the selected presets differ from what it saved,
+ * Revert, Update and Save as new on the same line. The picker's tooltip says what it does. The preset
+ * name in the picker and in Update shortens with an ellipsis before the buttons move to a line of
+ * their own, which they do only in a narrow panel.
+ */
+.image-converter-global-preset {
+	container-type: inline-size;
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-2-3);
+}
+
+.image-converter-global-preset-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--size-4-2) var(--size-4-3);
+}
+
+.image-converter-global-preset-picker,
+.image-converter-global-preset-actions {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+	min-width: 0;
+}
+
+.image-converter-global-preset-picker > *,
+.image-converter-global-preset-actions > * {
+	flex: none;
+}
+
+.image-converter-global-preset-bar .image-converter-global-preset-shrink {
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
+.image-converter-global-preset-button-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/*
+ * The picker and the buttons beside it match the category control under them: as tall as its
+ * segments, with their corners and type, so the header and the control read as one. The picker's
+ * room for its chevron is in ems, so it shrinks with the type.
+ */
+.image-converter-global-preset-bar button {
+	height: calc(var(--input-height) - 4px);
+	padding-block: 0;
+	border-radius: calc(var(--radius-m) - 2px);
+	font-size: var(--font-ui-smaller);
+}
+
+.image-converter-global-preset-bar button:not(.dropdown) {
+	padding-inline: var(--size-4-3);
+}
+
+@container (max-width: 420px) {
+	.image-converter-global-preset-bar {
+		flex-wrap: wrap;
+	}
+}
+
+.image-converter-global-preset-icon {
+	display: flex;
+	color: var(--text-accent);
+}
+
+.image-converter-global-preset-icon svg {
+	width: 16px;
+	height: 16px;
+}
+
+/*
+ * The panel follows Obsidian's own type scale, so nothing in it outranks the group's heading or its
+ * rows: the Preset label at the size of a setting's name, the category control and its description
+ * at the size of a setting's description, and the cards smaller still: names a pixel below that,
+ * their text two.
+ */
+.image-converter-global-preset-label {
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+}
+
+.image-converter-preset-tabs {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 2px;
+	padding: 2px;
+	border-radius: calc(var(--radius-m) + 1px);
+	background-color: color-mix(in oklch, var(--image-converter-preset-panel), black 25%);
+	box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--image-converter-preset-panel), var(--text-normal) 5%);
+}
+
+.theme-light .image-converter-preset-tabs {
+	background-color: color-mix(in oklch, var(--image-converter-preset-panel), black 6%);
+}
+
+.image-converter-preset-tabs .image-converter-preset-tab {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--size-2-2);
+	min-width: 0;
+	height: calc(var(--input-height) - 4px);
+	padding: 0 var(--size-4-2);
+	border-radius: calc(var(--radius-m) - 2px);
+	background-color: transparent;
+	box-shadow: none;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	cursor: var(--cursor);
+}
+
+.image-converter-preset-tabs .image-converter-preset-tab:hover {
+	background-color: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+/* The selected segment takes the accent, as the selected card's border and tick do */
+.image-converter-preset-tabs .image-converter-preset-tab.is-active {
+	background-color: color-mix(in oklch, var(--interactive-accent) 30%, var(--image-converter-preset-panel));
+	box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--interactive-accent) 60%, transparent), 0 1px 2px rgba(0, 0, 0, 0.4);
+	color: var(--text-normal);
+}
+
+.theme-light .image-converter-preset-tabs .image-converter-preset-tab.is-active {
+	background-color: color-mix(in oklch, var(--interactive-accent) 14%, var(--background-primary));
+	box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--interactive-accent) 45%, transparent), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.image-converter-preset-tab-icon {
+	display: flex;
+	flex: none;
+}
+
+.image-converter-preset-tab-icon svg {
+	width: 13px;
+	height: 13px;
+}
+
+.image-converter-preset-tab-label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* A dot on the segment whose selected preset is not the one the global preset saved */
+.image-converter-preset-tab-changed {
+	display: none;
+	position: absolute;
+	top: 4px;
+	right: 5px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: var(--color-orange);
+}
+
+.image-converter-preset-tab.is-changed .image-converter-preset-tab-changed {
+	display: block;
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-group {
+	margin-bottom: 0;
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-group-header .setting-item-description {
+	margin: 0 0 var(--size-4-3);
+	padding: 0;
+	font-size: var(--font-ui-smaller);
+	line-height: 1.45;
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-cards {
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: var(--size-4-2);
+}
+
+/* Quiet cards: the selected one has an accent border and a tick, not a glow */
+.image-converter-preset-tabs-row .image-converter-preset-card {
+	padding: var(--size-4-2) 10px 10px;
+	border-radius: var(--radius-m);
+	background-color: color-mix(in oklch, var(--setting-items-background), var(--background-primary) 50%);
+	box-shadow: none;
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-card.image-converter-active-preset {
+	border-color: var(--interactive-accent);
+	box-shadow: none;
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-card.image-converter-add-new-preset {
+	background-color: transparent;
+}
+
+/* Narrow cards fit three to a row, so a long name wraps rather than losing its end */
+.image-converter-preset-tabs-row .image-converter-preset-card-header {
+	align-items: flex-start;
+	gap: var(--size-2-3);
+	margin-bottom: var(--size-2-2);
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-card-title {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: calc(var(--font-ui-smaller) - 1px);
+	line-height: 1.35;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-card-header > :not(.image-converter-preset-card-title) {
+	margin-top: 1px;
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-card-body {
+	color: var(--text-muted);
+	font-size: calc(var(--font-ui-smaller) - 2px);
+	line-height: 1.4;
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-card-body p {
+	line-height: inherit;
+}
+
+.image-converter-preset-tabs-row .image-converter-add-new-preset {
+	min-height: 0;
+	height: auto;
+	border-color: color-mix(in oklch, var(--image-converter-preset-panel), var(--text-normal) 18%);
+	margin-top: var(--size-4-2);
+	padding: var(--size-2-3) var(--size-4-3);
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-card.image-converter-add-new-preset:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.image-converter-preset-tabs-row .image-converter-add-new-preset-text {
+	font-size: var(--font-ui-smaller);
+}
+
+/* Edit and delete stay faint icons until pointed at, so custom cards look as quiet as built-in ones */
+.image-converter-preset-tabs-row .image-converter-preset-card-actions {
+	gap: 0;
+	margin-right: calc(var(--size-2-2) * -1);
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-card-actions button {
+	height: auto;
+	margin-block: calc(var(--size-2-2) * -1);
+	padding: var(--size-2-2);
+	background-color: transparent;
+	box-shadow: none;
+	color: var(--text-faint);
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-card-actions button svg {
+	width: 12px;
+	height: 12px;
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-card-actions button:hover {
+	background-color: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+.image-converter-preset-tabs-row .image-converter-preset-card-actions button.danger:hover {
+	color: var(--text-error);
+}
+
+/*
+ * The header's marker slot takes the same room on every card, shown or not, so a tick or saved mark
+ * appearing never rewraps a title or changes a card's size. Its marks sit on top of each other.
+ */
+.image-converter-preset-card-marker {
+	display: grid;
+	flex: none;
+	width: 12px;
+	height: 12px;
+}
+
+.image-converter-preset-card-marker > * {
+	grid-area: 1 / 1;
+}
+
+.image-converter-preset-card-check {
+	display: flex;
+	visibility: hidden;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.image-converter-preset-card-check svg {
+	width: 8px;
+	height: 8px;
+	stroke-width: 3.5;
+}
+
+.image-converter-active-preset .image-converter-preset-card-check {
+	visibility: visible;
+}
+
+/*
+ * The card the selected global preset saved, while another card is selected: the global preset's
+ * layers icon, its tooltip naming the preset, and a dashed accent border.
+ */
+.image-converter-preset-card-saved-in {
+	display: flex;
+	visibility: hidden;
+	align-items: center;
+	justify-content: center;
+	color: var(--text-accent);
+}
+
+.image-converter-preset-card-saved-in svg {
+	width: 10px;
+	height: 10px;
+}
+
+.image-converter-saved-preset:not(.image-converter-active-preset) .image-converter-preset-card-saved-in {
+	visibility: visible;
+}
+
+.image-converter-preset-card.image-converter-saved-preset:not(.image-converter-active-preset) {
+	border-style: dashed;
+	border-color: color-mix(in oklch, var(--interactive-accent) 60%, var(--background-modifier-border));
+}
+
+/*
+ * Folder and filename cards: the name, a line or two on what the preset does, then the folder or
+ * name it makes, the card's main line. The body grows so those line up along the bottom of a
+ * row, however many lines a name wraps to.
+ */
+.image-converter-result-card .image-converter-preset-card-body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--size-4-2);
+}
+
+.image-converter-card-hint {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.image-converter-card-template {
+	font-family: var(--font-monospace);
+}
+
+.image-converter-card-result {
+	display: flex;
+	align-items: center;
+	gap: var(--size-2-3);
+	margin-top: auto;
+	padding: 3px 6px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	background-color: var(--background-primary);
+	color: var(--text-normal);
+	font-family: var(--font-monospace);
+	white-space: nowrap;
+}
+
+.image-converter-active-preset .image-converter-card-result {
+	border-color: color-mix(in oklch, var(--interactive-accent) 45%, var(--background-modifier-border));
+}
+
+.image-converter-card-result-icon {
+	display: flex;
+	flex: none;
+	color: var(--text-muted);
+}
+
+.image-converter-card-result-icon svg {
+	width: 10px;
+	height: 10px;
+}
+
+.image-converter-card-result-text {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.image-converter-card-result-sep {
+	color: var(--text-faint);
+}
+
+/* A piece that changes from note to note; its tooltip says what it came from */
+.image-converter-card-result-var {
+	color: var(--text-accent);
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+
+.image-converter-card-result-root {
+	margin-left: var(--size-2-2);
+	color: var(--text-muted);
+	font-family: var(--font-interface);
+}
+
+.image-converter-card-result-ext {
+	color: var(--text-muted);
+}
+
+.image-converter-card-result.is-error {
+	color: var(--text-error);
+	font-family: var(--font-interface);
+}
+
+/*
+ * The add and edit form draws plain Setting rows. Keep them flat inside the form, without the
+ * padding and backgrounds Obsidian gives the rows of a settings group.
+ */
+.image-converter-preset-tabs-row .image-converter-preset-view .setting-item {
+	background: transparent;
+	margin-bottom: 0;
+	padding: var(--size-4-3);
+}
+
+/* ------------------- Preset Group --------------------- */
+.image-converter-preset-group {
+	margin-bottom: 20px;
+}
+
+/* ---------------------- Preset Card ------------------------------- */
+.image-converter-preset-card {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+	/* Subtle shadow */
+	padding: 14px 20px;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--background-primary);
+	height: auto;
+	transition: opacity 0.3s ease;
+	overflow: hidden;
+	/* Prevent content from spilling out */
+}
+
+/* "Grabbing" cursor when dragging */
+.image-converter-preset-card:active {
+	cursor: grabbing;
+}
+
+/* Pointer cursor for non-add-new cards */
+.image-converter-preset-card:not(.image-converter-add-new-preset) {
+	cursor: pointer;
+}
+
+.image-converter-preset-card-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 15px;
+	margin-top: 0;
+	cursor: move;
+	/* Indicate draggable */
+	/* A touch on the header drags the card instead of scrolling the settings */
+	touch-action: none;
+}
+
+.image-converter-preset-card-title {
+	font-size: calc(var(--font-ui-small) + 1px);
+	font-weight: 600;
+	color: var(--text-normal);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	/* Add ellipsis (...) for long titles */
+	white-space: nowrap;
+}
+
+/* --- Button Styling --- */
+.image-converter-preset-card-actions {
+	display: flex;
+	gap: 2px;
+	margin-right: -16px;
+}
+
+.image-converter-preset-card-actions .clickable-icon {
+	color: var(--text-muted);
+	transition: color 0.2s ease;
+}
+
+.image-converter-preset-card-actions .clickable-icon:hover {
+	color: var(--text-accent);
+}
+
+/* --- Danger Button (e.g., DELETE) --- */
+.image-converter-preset-card-actions .danger {
+	color: var(--text-error);
+}
+
+.image-converter-preset-card-body {
+	color: var(--text-mute);
+	font-size: 0.75em;
+	line-height: 1.4;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: wrap;
+	margin-top: 0;
+}
+
+.image-converter-preset-card-body p {
+	margin-block-start: 0;
+	margin-block-end: 0;
+	line-height: 1.4;
+}
+
+/* --- Preset Cards Grid --- */
+.image-converter-preset-cards {
+	/* The cards' offset parent, which dragging measures them against */
+	position: relative;
+	display: grid;
+	gap: 15px;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	/* Responsive grid */
+	cursor: grab;
+	/* Indicate draggable */
+}
+
+/* While a card is dragged, the cards it passes slide out of its way, and it rides above them */
+.image-converter-preset-cards.is-reordering .image-converter-preset-card {
+	transition: transform 150ms ease;
+}
+
+.image-converter-preset-cards.is-reordering .image-converter-preset-card.is-settling {
+	transition: none;
+}
+
+.image-converter-preset-cards.is-reordering .image-converter-preset-card.is-dragging {
+	position: relative;
+	z-index: 1;
+	transition: none;
+	box-shadow: var(--shadow-s);
+	cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.image-converter-preset-cards.is-reordering .image-converter-preset-card {
+		transition: none;
+	}
+}
+
+/* Media Query for 3-column layout on larger screens */
+@media (min-width: 1000px) {
+	.image-converter-preset-cards {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* --- Active and Default Preset Styling --- */
+.image-converter-active-preset {
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 5px var(--interactive-accent);
+}
+
+.image-converter-default-preset {
+	background-color: var(--background-modifier-hover);
+}
+
+/* --- Custom Variables for Default Preset Background --- */
+:root {
+	--image-converter-default-bg: #f5f5f5;
+	/* Light mode default */
+}
+
+html[data-theme="dark"] {
+	--image-converter-default-bg: #2b2b2b;
+	/* Dark mode default */
+}
+
+/* ----------------------------- Preset Form ------------ */
+.image-converter-preset-form {
+	display: flex;
+	flex-direction: column;
+	/* gap: 10px; */
+}
+
+.image-converter-form-buttons {
+	display: flex;
+	justify-content: flex-end;
+	/* Align buttons to the right */
+	gap: 10px;
+	margin-top: 10px;
+}
+
+/* ------------------- Add New Preset Card --------------- */
+.image-converter-add-new-preset {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border: 1px dashed var(--background-modifier-border);
+	min-height: 100px;
+	height: 100%;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+	text-align: center;
+}
+
+.image-converter-add-new-preset:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.image-converter-add-new-preset-text {
+	font-weight: 500;
+	color: var(--text-accent);
+}
+
+/* ----------- Modal Styling --------------------------*/
+
+/* Obsidian 1.11+ sets padding-top/bottom: 0 on modal .setting-item elements.
+ * Match exact DOM structure with child combinator for maximum specificity. */
+.modal-content.process-single-image-modal > .preview-image-container {
+	border: 1px solid #ccc;
+	padding: 10px;
+	margin: 1em 0;
+	text-align: center;
+	max-height: 400px;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+.modal-content.process-single-image-modal > .preview-image-container .preview-image {
+	max-width: 100%;
+	max-height: 350px;
+	height: auto;
+	display: block;
+	margin: 0 auto;
+}
+
+.modal-content.process-single-image-modal > .conversion-settings-container,
+.modal-content.process-single-image-modal > .resize-settings-container,
+.modal-content.process-single-image-modal > .revert-settings-container,
+.modal-content.process-single-image-modal
+	> .process-single-image-modal-buttons {
+	padding: 5px;
+}
+
+/* Restore pre-1.11 setting-item spacing inside plugin modals */
+.modal:not(.mod-settings) .process-single-image-modal .setting-item,
+.modal:not(.mod-settings) .image-convert-modal .setting-item {
+	padding-top: var(--size-4-2, 0.75em);
+	padding-bottom: var(--size-4-2, 0.75em);
+}
+
+.modal:not(.mod-settings)
+	.process-single-image-modal
+	.setting-item:not(.setting-item-heading):last-child,
+.modal:not(.mod-settings)
+	.image-convert-modal
+	.setting-item:not(.setting-item-heading):last-child {
+	padding-bottom: var(--size-4-2, 0.75em);
+}
+
+.image-converter-confirm-modal-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.5em;
+	margin-top: 1em;
+}
+
+.image-converter-confirm-detail {
+	margin-bottom: 0.25em;
+}
+
+/* ------- Preset Summary in Modal ----------------------*/
+.image-converter-preset-summary {
+	margin-top: 10px;
+}
+
+.image-converter-preset-summary .summary-section {
+	margin-bottom: 15px;
+}
+
+.image-converter-preset-summary .summary-section-title {
+	font-weight: bold;
+	font-size: 1.1em;
+	margin-bottom: 5px;
+}
+
+.image-converter-preset-summary .summary-item {
+	margin-left: 20px;
+	margin-bottom: 3px;
+}
+
+.image-converter-preset-summary .summary-label {
+	font-weight: 600;
+}
+
+.image-converter-preset-summary .summary-value {
+	font-style: italic;
+}
+
+.image-converter-preset-summary .summary-value-bold {
+	font-weight: bold;
+}
+
+/* --------------------------- Form Container ----------- */
+.image-converter-form-container {
+	margin-top: 20px;
+	padding: 20px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+	background-color: var(--background-primary);
+	display: none;
+}
+
+/* Class to make the form container visible */
+.image-converter-form-container.visible {
+	display: block;
+	border: var(--interactive-accent);
+	box-shadow: 0 0 5px var(--interactive-accent);
+	animation: slideDown 0.3s ease forwards;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 600px) {
+	.image-converter-available-variables-modal {
+		width: 95vw;
+	}
+
+	.image-converter-available-variables-modal th,
+	.image-converter-available-variables-modal td {
+		font-size: 0.9em;
+		padding: 8px;
+	}
+}
+
+/* --- Animation --- */
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* ------------- VARIABLES Modal -----------------------*/
+.image-converter-available-variables-modal {
+	width: 90vw;
+	max-width: 800px;
+}
+
+.image-converter-available-variables-modal .modal-content {
+	padding: 0px;
+	/* Remove padding */
+}
+
+.image-converter-available-variables-modal .modal-title {
+	margin-bottom: 20px;
+	font-size: 1.4em;
+	font-weight: 600;
+}
+
+.image-converter-available-variables-modal h4 {
+	margin-top: 20px;
+	margin-bottom: 10px;
+	font-size: 1.2em;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.image-converter-available-variables-modal table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.image-converter-available-variables-modal th,
+.image-converter-available-variables-modal td {
+	border: 1px solid var(--background-modifier-border);
+	padding: 10px;
+	text-align: left;
+	font-size: 0.95em;
+	vertical-align: top;
+}
+
+.image-converter-available-variables-modal th {
+	background-color: var(--background-secondary);
+	font-weight: 600;
+}
+
+.image-converter-available-variables-modal td:first-child {
+	font-family: monospace;
+	font-weight: 600;
+	color: var(--text-accent);
+	white-space: nowrap;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.image-converter-available-variables-modal td:first-child:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+/* .image-converter-available-variables-modal td:nth-child(2) - width adjustable as needed */
+
+.image-converter-available-variables-modal td:last-child {
+	font-family: monospace;
+	color: var(--text-muted);
+}
+
+/* Variable copy feedback. These match the same cells as the hover rule above, with
+   the same specificity, and come after it, so they win over it */
+.image-converter-available-variables-modal td:first-child.variable-name-copied {
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+	transform: scale(1.05);
+}
+
+.image-converter-available-variables-modal td:first-child.variable-name-copy-error {
+	background-color: var(--background-modifier-error);
+	color: var(--text-error);
+}
+
+/* --- Encoder detection success styling --- */
+.image-converter-encoder-highlight {
+	color: var(--color-green);
+}
+
+/* --- Shared icon button styling --- */
+.image-converter-icon-button {
+	margin-right: 8px;
+	min-width: 26px;
+	padding: 0 6px;
+}
+
+.image-converter-setting-info-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-left: 0.35em;
+	color: var(--text-muted);
+	vertical-align: text-bottom;
+	line-height: 1;
+	flex: none;
+	cursor: help;
+}
+
+.image-converter-setting-info-icon svg {
+	width: 0.9em;
+	height: 0.9em;
+	stroke-width: 2;
+}
+
+/* --- Encoder detection success styling (green state) --- */
+button.image-converter-encoder-detected,
+.image-converter-encoder-detected.button,
+.image-converter-encoder-detected.mod-cta {
+	background-color: var(--color-green);
+	border-color: var(--color-green);
+	color: var(--text-on-accent);
+}
+
+button.image-converter-encoder-detected:hover,
+.image-converter-encoder-detected.button:hover,
+.image-converter-encoder-detected.mod-cta:hover {
+	background-color: var(--color-green);
+	border-color: var(--color-green);
+	filter: brightness(1.05);
+}
+
+/* -------------- Link FORMATS --------------------- */
+.image-converter-format-examples-section {
+	margin-top: 20px;
+	margin-bottom: 20px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+}
+
+/* --- Summary (Clickable Part) --- */
+.image-converter-format-examples-section summary {
+	padding: 10px;
+	cursor: pointer;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	color: var(--text-muted);
+	user-select: none;
+	list-style: none;
+	/* Remove default list-style */
+}
+
+.image-converter-format-examples-section summary::-webkit-details-marker {
+	display: none;
+	/* Remove default WebKit marker */
+}
+
+.image-converter-format-examples-section summary:hover {
+	background-color: var(--background-secondary);
+}
+
+/* --- Arrow --- */
+.image-converter-format-examples-section summary::after {
+	content: "▼";
+	/* Downward arrow */
+	transition: transform 0.2s ease;
+	transform-origin: center;
+	font-size: 0.8em;
+	margin-left: 5px;
+	display: inline-block;
+}
+
+/* Rotate arrow when details is open */
+.image-converter-format-examples-section[open] summary::after {
+	transform: rotate(90deg);
+}
+
+/* --- Content --- */
+.image-converter-format-examples-content {
+	padding: 10px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.image-converter-format-examples-table {
+	width: 100%;
+	margin-top: 10px;
+	border-collapse: collapse;
+}
+
+.image-converter-format-label,
+.image-converter-format-example,
+.image-converter-format-description {
+	border: 1px solid var(--background-modifier-border);
+	padding: 8px;
+	text-align: left;
+	vertical-align: middle;
+}
+
+.image-converter-format-label {
+	font-weight: bold;
+	width: 15%;
+}
+
+.image-converter-format-description {
+	width: 60%;
+}
+
+/* Styling for the <ul> list within the description */
+.image-converter-format-description ul {
+	margin: 0;
+	padding-left: 20px;
+	line-height: 1.5;
+}
+
+.image-converter-format-description li {
+	margin-bottom: 0;
+}
+
+.image-converter-format-example {
+	/* font-family: var(--font-monospace); */
+	white-space: pre-wrap;
+	width: 25%;
+	font-size: 0.735em;
+}
+
+/* --- Practical Scenario --- */
+.image-converter-format-scenario {
+	margin-top: 15px;
+	border: 1px solid var(--background-modifier-border);
+	padding: 10px;
+	border-radius: 4px;
+}
+
+.image-converter-format-paths {
+	font-family: var(--font-monospace);
+	font-size: 0.9em;
+}
+
+.image-converter-format-paths > div {
+	display: flex;
+	align-items: center;
+	margin-bottom: 2px;
+}
+
+.image-converter-path-label {
+	margin-top: 4px;
+	margin-right: 5px;
+}
+
+.image-converter-path-value {
+	padding-left: 5px;
+}
+
+.image-converter-format-result {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.image-converter-result-label {
+	color: var(--text-muted);
+}
+
+.image-converter-result-value {
+	font-family: var(--font-monospace);
+	padding-left: 20px;
+}
+
+/* ---------- Preview Container ------------------------*/
+.image-converter-preview-container {
+	margin-top: -8px;
+	padding: 0px;
+	border: none;
+	border-radius: 0px;
+	background-color: transparent;
+	display: flex;
+	align-items: baseline;
+	justify-content: flex-end;
+}
+
+.image-converter-preview-label {
+	font-style: italic;
+	font-weight: normal;
+	font-size: smaller;
+	color: #666;
+	/* Lighter gray */
+	margin-right: 5px;
+	margin-bottom: 5px;
+	/* display: none; */
+	/* Hide the label if desired */
+}
+
+.image-converter-preview-path {
+	font-style: italic;
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	overflow-wrap: break-word;
+	margin-top: 0px;
+}
+
+/* What saving would refuse, in the form's preview */
+.image-converter-preview-path.is-error {
+	font-style: normal;
+	font-family: var(--font-interface);
+	color: var(--text-error);
+}
+
+/* --- Input Field and Preview Wrapper --- */
+.image-converter-custom-template-setting-wrapper,
+.image-converter-subfolder-name-setting-wrapper {
+	/* Consider removing border/padding if you want a more seamless look */
+	/* border: 1px solid var(--background-modifier-border);
+    padding: 10px; */
+	border-radius: 6px;
+}
+
+.image-converter-subfolder-name-setting-wrapper input[type="text"],
+.image-converter-custom-path-setting-wrapper input[type="text"],
+.image-converter-custom-template-setting-wrapper input[type="text"] {
+	width: 350px;
+}
+
+.image-converter-preset-form textarea {
+	width: 239px;
+}
+
+/* --- Style for Units Dropdown --- */
+.image-converter-resize-units-dropdown {
+	max-width: 55px;
+	min-width: 55px;
+	width: auto;
+}
+
+/* --------------- IMAGE CAPTION STYLING ------------------------------ */
+/* An embed whose caption is hidden keeps its alt, the image's alt text, and has
+   .image-converter-no-caption instead (#230). Each rule leaves it out with :where(), which adds
+   nothing to a selector's specificity, so the figures below are unchanged */
+/* Container styling for captioned images. Specific enough (0,7,0) to win over a theme's
+   display: block on image embeds (0,5,1), and in a note tab (0,9,0) over the alignment rules
+   (0,8,0 in Live Preview, 0,6,0 in Reading view) */
+.image-captions-enabled :is(.markdown-rendered, .markdown-source-view.mod-cm6) .internal-embed.media-embed.image-embed[alt]:where(:not(.image-converter-no-caption)),
+.image-captions-enabled .workspace-leaf-content[data-type="markdown"] :is(.markdown-rendered, .markdown-source-view.mod-cm6) .internal-embed.media-embed.image-embed[alt]:where(:not(.image-converter-no-caption)) {
+	display: flex;
+	flex-direction: column;
+	align-items: var(--image-converter-caption-align-items);
+	justify-content: center;
+	width: fit-content;
+}
+
+/* Two captioned images on one line sit side by side, as they do without captions (#283). An
+   unaligned captioned embed is an inline flex box: (0,8,0), and (0,10,0) in a note tab, over the
+   rule above. An aligned one stays a block box, which the alignment rules place, or floats */
+.image-captions-enabled :is(.markdown-rendered, .markdown-source-view.mod-cm6) .internal-embed.media-embed.image-embed[alt]:not(.image-wrap, .image-no-wrap):where(:not(.image-converter-no-caption)),
+.image-captions-enabled .workspace-leaf-content[data-type="markdown"] :is(.markdown-rendered, .markdown-source-view.mod-cm6) .internal-embed.media-embed.image-embed[alt]:not(.image-wrap, .image-no-wrap):where(:not(.image-converter-no-caption)) {
+	display: inline-flex;
+}
+
+/* Caption styling via ::after pseudo-element */
+.image-captions-enabled .image-embed[alt]:where(:not(.image-converter-no-caption)):after {
+	display: block;
+	font-family: var(--font-interface);
+	font-size: var(--image-converter-caption-font-size, var(--font-smaller));
+	color: var(--image-converter-caption-color, var(--text-muted));
+	background-color: var(--image-converter-caption-bg, transparent);
+	opacity: var(--image-converter-caption-opacity, 1);
+	content: attr(alt);
+	margin-top: var(--image-converter-caption-margin-top, 4px);
+	padding: var(--image-converter-caption-padding, 2px 4px);
+	border-radius: var(--image-converter-caption-border-radius, 0);
+	font-style: var(--image-converter-caption-font-style, italic);
+	font-weight: var(--image-converter-caption-font-weight, normal);
+	text-transform: var(--image-converter-caption-text-transform, none);
+	letter-spacing: var(--image-converter-caption-letter-spacing, normal);
+	border: var(--image-converter-caption-border, none);
+	text-align: var(--image-converter-caption-text-align, center);
+	transition: all 0.2s ease;
+	box-sizing: border-box;
+}
+
+/* Once its image has loaded, a caption is as wide as the image: it adds no width to the embed, which is
+   then as wide as the image, and stretches across it. The image is as wide as the line, or its file if
+   that is narrower, in any pane and after any view switch (#372). Before the image loads, it has no
+   width, and the caption keeps the width of its text, on one line */
+.image-captions-enabled .image-embed.image-converter-image-loaded[alt]:where(:not(.image-converter-no-caption)):after {
+	align-self: stretch;
+	contain: inline-size;
+}
+
+/* Image styling within captioned embeds */
+.image-captions-enabled .image-embed[alt]:where(:not(.image-converter-no-caption)) img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+/* ----------------------------------------------------------------------- */
+
+/* MODAL WINDOW - each drop */
+
+/* MODAL WINDOW - each drop */
+/* FILENAME--------------------------------------------------------------------------- */
+.image-converter-preset-selection-modal {
+	padding: 0;
+}
+
+.image-converter-main-container {
+	display: flex;
+	height: 100%;
+	gap: 20px;
+}
+
+.image-converter-settings-column {
+	flex: 3;
+	padding: 0px;
+	/* overflow-y: auto; */
+	max-height: 80vh;
+}
+
+.image-converter-preview-column {
+	flex: 2;
+	background: var(--background-secondary);
+	padding: 20px;
+	border-left: 1px solid var(--background-modifier-border);
+	position: sticky;
+	top: 0;
+	max-height: 80vh;
+	overflow-y: auto;
+}
+
+.image-converter-section-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 7px;
+}
+
+.image-converter-section-header h3 {
+	margin: 0;
+}
+
+.image-converter-help-button {
+	color: var(--text-muted);
+	padding: 4px;
+	height: 24px;
+	width: 24px;
+}
+
+.image-converter-preset-section {
+	margin-bottom: 6px;
+	padding: 15px;
+	background: var(--background-primary);
+	border-radius: 8px;
+	border: 1px solid var(--background-modifier-border);
+}
+
+.image-converter-preset-section h3 {
+	margin-top: 0;
+	margin-bottom: 15px;
+	font-size: 1.1em;
+	color: var(--text-normal);
+}
+
+.image-converter-input-group {
+	margin-bottom: 5px;
+	/* padding: 15px; */
+	background: var(--background-primary);
+	border-radius: 6px;
+}
+
+.image-converter-preview-header {
+	margin-bottom: 5px;
+	margin-top: 15px;
+}
+
+.image-converter-modal-preview-container {
+	font-family: var(--font-monospace);
+	font-size: 0.9em;
+	padding: 15px;
+	background: var(--background-primary);
+	border-radius: 6px;
+	border: 1px solid var(--background-modifier-border);
+}
+
+.image-converter-conversion-container {
+	padding: 15px;
+	background: var(--background-secondary);
+	border-radius: 6px;
+}
+
+/* Action buttons */
+.image-converter-action-section {
+	margin-top: 32px;
+	padding-top: 20px;
+	border-top: 1px solid var(--background-modifier-border);
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.image-converter-action-section .setting-item {
+	padding: 0;
+	margin: 0;
+	border-top: none;
+}
+
+/* Enhance dropdown and input styling */
+.image-converter-preset-selection-modal .dropdown {
+	border-radius: 4px;
+	min-width: 200px;
+}
+
+.image-converter-preset-selection-modal input {
+	border-radius: 4px;
+	width: 100%;
+}
+
+/* Preview components */
+.image-converter-preview-path {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.image-converter-preview-component {
+	padding: 8px;
+	background: var(--background-secondary);
+	border-radius: 4px;
+}
+
+.image-converter-preview-label {
+	color: var(--text-muted);
+	font-size: 0.9em;
+	margin-bottom: 4px;
+}
+
+.image-converter-preview-value {
+	word-break: break-all;
+	color: var(--text-normal);
+}
+
+.image-converter-title-group {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.image-converter-title-group h3 {
+	margin: 0;
+}
+
+/* Dropdown and input styling */
+.image-converter-preset-selection-modal .setting-item {
+	border: none;
+	padding: 0 0 12px 0;
+}
+
+.image-converter-section-description {
+	margin: 0 0 20px 0;
+	color: var(--text-muted);
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+/* ------------------------------- */
+.image-converter-contextmenu-input-group {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	position: relative; /* Added */
+}
+
+/* New style for labels */
+.image-converter-contextmenu-input-group label {
+	min-width: 53px; /* Fixed width for all labels */
+	text-align: left; /* Right-align the labels */
+	padding-right: 2px; /* Space between label and input */
+}
+
+/* Updated input styles */
+.image-converter-contextmenu-dimensions-input,
+.image-converter-contextmenu-name-input,
+.image-converter-contextmenu-path-input,
+.image-converter-contextmenu-caption-input {
+	flex: 1;
+	min-width: 0; /* Prevents flex items from overflowing */
+	padding: 4px 8px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background-color: var(--background-secondary);
+	color: var(--text-normal);
+	height: 28px; /* Consistent height */
+}
+
+/* Add hover state for inputs */
+.image-converter-contextmenu-dimensions-input:hover,
+.image-converter-contextmenu-name-input:hover,
+.image-converter-contextmenu-path-input:hover,
+.image-converter-contextmenu-caption-input:hover {
+	border-color: var(--background-modifier-border-hover);
+}
+
+/* Add focus state for inputs */
+.image-converter-contextmenu-dimensions-input:focus,
+.image-converter-contextmenu-name-input:focus,
+.image-converter-contextmenu-path-input:focus,
+.image-converter-contextmenu-caption-input:focus {
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+	outline: none;
+}
+
+.image-converter-contextmenu-input-group
+	.image-converter-contextmenu-dimensions-input {
+	max-width: 85px;
+}
+/* Updated container style */
+.image-converter-contextmenu-info-container {
+	display: grid;
+	grid-template-columns: minmax(200px, 1fr) auto; /* Minimum width for inputs */
+	gap: var(--size-4-1);
+	/* padding: 8px;  */
+	cursor: var(--cursor);
+	font-size: var(--font-ui-small);
+	border-radius: var(--radius-s);
+	white-space: nowrap;
+	transition: background-color 0.15s ease;
+}
+
+/* Update button style */
+.image-converter-contextmenu-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4px;
+	cursor: pointer;
+	border-radius: 4px;
+	grid-column: 2;
+	grid-row: 1 / span 4;
+	color: var(--text-normal);
+	width: 28px; /* Fixed width */
+	align-self: stretch; /* Makes button fill entire height */
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.image-converter-contextmenu-button:hover {
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+/* Optional: Style for the icon containers */
+.image-converter-contextmenu-icon-container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px; /* Fixed width */
+}
+
+/* Add disabled state styles */
+.image-converter-contextmenu-disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	background-color: var(--background-modifier-form-field);
+}
+
+.image-converter-contextmenu-dimension-inputs {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	flex: 1;
+}
+
+.image-converter-contextmenu-dimension-input {
+	width: 60px;
+	padding: 4px 8px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background-color: var(--background-secondary);
+	color: var(--text-normal);
+	height: 28px;
+	appearance: textfield;
+	-moz-appearance: textfield; /* Removes arrows in Firefox */
+}
+
+/* Remove arrows from number inputs */
+.image-converter-contextmenu-dimension-input::-webkit-outer-spin-button,
+.image-converter-contextmenu-dimension-input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+/* Style the multiplication symbol */
+.image-converter-contextmenu-dimension-inputs > span {
+	color: var(--text-muted);
+	font-size: 0.9em;
+}
+
+/* ------------------------------------------------------------------ */
+/* -------------------IMAGE ANNOTATION ------------------------------ */
+/* ------------------------------------------------------------------ */
+
+/* Modal styling */
+.image-converter-annotation-tool-image-annotation-modal {
+	max-width: 95vw;
+	max-height: 95vh;
+	margin: auto;
+	border-radius: var(--radius-l);
+	box-shadow: var(--shadow-l);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .image-converter-annotation-tool-modal-content {
+	padding: 0;
+	overflow: hidden;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-modal-container {
+	background-color: var(--background-primary);
+	border-radius: 8px;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	width: 100%;
+	gap: 10px;
+	padding: 10px;
+	position: relative;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-canvas-container {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: var(--background-secondary);
+	border-radius: var(--radius-m);
+	overflow: hidden;
+	position: relative;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-canvas-container
+	canvas {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+/* Toolbar styling */
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-annotation-toolbar {
+	position: relative;
+	/* Changed from absolute */
+	top: auto;
+	left: auto;
+	transform: none;
+	display: flex;
+	flex-wrap: wrap;
+	/* Allow wrapping on smaller screens */
+	justify-content: center;
+	gap: 8px;
+	padding: 8px;
+	background-color: var(--background-secondary);
+	border-radius: var(--radius-m);
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-annotation-toolbar
+	button {
+	background-color: var(--interactive-normal);
+	border: none;
+	padding: 4px 8px;
+	border-radius: 4px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	transition: background-color 0.2s ease;
+	color: var(--text-normal);
+	font-size: var(--font-ui-small);
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-preset-buttons {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	margin-left: auto;
+	margin-right: auto;
+	gap: 8px;
+	padding: 8px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.image-converter-annotation-tool-image-annotation-modal .preset-button {
+	display: flex;
+	padding: 4px 8px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	cursor: pointer;
+	background: var(--background-primary);
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-preset-color {
+	width: 16px;
+	height: 16px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 2px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .preset-button:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.image-converter-annotation-tool-image-annotation-modal .preset-number {
+	font-size: 0.8em;
+	opacity: 0.8;
+	margin-left: 4.5px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .control-label {
+	font-size: 12px;
+	color: var(--text-muted);
+	margin-bottom: 2px;
+	white-space: nowrap;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.size-buttons-container {
+	display: flex;
+	gap: 27px;
+	margin-top: 8px;
+	margin-bottom: 2px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.opacity-buttons-container {
+	display: flex;
+	gap: 8px;
+	margin-top: 8px;
+	margin-bottom: 2px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-button-group {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-button-group
+	button {
+	padding: 4px 8px;
+	min-width: 36px;
+	height: 24px;
+	font-size: 12px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-button-group
+	button.is-active {
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.image-converter-annotation-tool-image-annotation-modal .blend-modes-container {
+	display: flex;
+	gap: 18px;
+	margin-top: 8px;
+	margin-bottom: 2px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.blend-modes-container
+	.dropdown-container {
+	min-width: 100px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.blend-modes-container
+	.dropdown {
+	width: 80%;
+	height: 100%;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .layer-controls {
+	display: flex;
+	gap: 20px;
+	margin-top: 8px;
+	margin-bottom: 2px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.size-buttons-container
+	.control-label,
+.image-converter-annotation-tool-image-annotation-modal
+	.opacity-buttons-container
+	.control-label,
+.image-converter-annotation-tool-image-annotation-modal
+	.blend-modes-container
+	.control-label,
+.image-converter-annotation-tool-image-annotation-modal
+	.layer-controls
+	.control-label {
+	margin-top: auto;
+	margin-bottom: auto;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-color-swatches {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 8px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-color-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-row-label {
+	font-size: 12px;
+	min-width: 70px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-swatches-container {
+	display: flex;
+	gap: 8px;
+}
+
+/* .image-converter-annotation-tool-image-annotation-modal .color-column {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+} */
+
+.image-converter-annotation-tool-image-annotation-modal .section-label {
+	font-size: 12px;
+	margin-bottom: 4px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .dominant-container {
+	display: flex;
+	gap: 8px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .color-swatch {
+	width: 24px;
+	height: 24px;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: transform 0.2s;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .color-swatch:hover {
+	transform: scale(1.1);
+}
+
+.image-converter-annotation-tool-image-annotation-modal .color-separator {
+	height: 1px;
+	margin: 4px 0;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .background-dropdown {
+	position: fixed;
+	z-index: 1000;
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	padding: 4px;
+	width: 54px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.background-dropdown.background-dropdown-hidden {
+	display: none;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.background-dropdown
+	.background-option {
+	display: flex;
+	align-items: center;
+	padding: 6px 8px;
+	cursor: pointer;
+	border-radius: 3px;
+	margin-left: 2px;
+
+	&:hover {
+		background-color: var(--background-modifier-hover);
+	}
+
+	&.is-active {
+		background-color: var(--background-modifier-active);
+	}
+
+	.option-icon,
+	.color-preview {
+		width: 20px;
+		height: 20px;
+		margin-right: 8px;
+		border-radius: 3px;
+		border: 1px solid var(--background-modifier-border);
+
+		svg {
+			width: 100%;
+			height: 100%;
+
+			path,
+			circle {
+				stroke: var(--text-muted);
+				fill: none;
+			}
+
+			circle {
+				fill: var(--text-muted);
+			}
+		}
+	}
+
+	.color-preview {
+		border: 1px solid var(--background-modifier-border);
+	}
+}
+
+.image-converter-annotation-tool-image-annotation-modal .dominant-section {
+	display: flex;
+	flex-direction: column;
+}
+
+.resizable-modal {
+	position: relative;
+	resize: both;
+	overflow: hidden;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .modal-resize-handle {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	width: 20px;
+	height: 20px;
+	cursor: se-resize;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	user-select: none;
+	z-index: 100;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.modal-resize-handle.resize-grip-icon::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-right: 2px solid var(--text-muted);
+	border-bottom: 2px solid var(--text-muted);
+}
+
+.image-converter-annotation-tool-image-annotation-modal .is-resizing {
+	user-select: none;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-canvas-container {
+	transition:
+		width 0.1s ease,
+		height 0.1s ease;
+	background: var(--background-secondary);
+	overflow: hidden;
+	position: relative;
+	border: 1px solid var(--background-modifier-border);
+}
+
+/* Add checkerboard pattern for transparent areas */
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-canvas-container::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-image:
+		linear-gradient(
+			45deg,
+			var(--background-modifier-border) 25%,
+			transparent 25%
+		),
+		linear-gradient(
+			-45deg,
+			var(--background-modifier-border) 25%,
+			transparent 25%
+		),
+		linear-gradient(
+			45deg,
+			transparent 75%,
+			var(--background-modifier-border) 75%
+		),
+		linear-gradient(
+			-45deg,
+			transparent 75%,
+			var(--background-modifier-border) 75%
+		);
+	background-size: 20px 20px;
+	background-position:
+		0 0,
+		0 10px,
+		10px -10px,
+		-10px 0px;
+	opacity: 0;
+	pointer-events: all;
+	z-index: 0;
+}
+
+/* Hover states */
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-annotation-toolbar
+	button:hover {
+	background-color: var(--interactive-hover);
+}
+
+/* Active state for buttons */
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-annotation-toolbar
+	button.is-active {
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-annotation-toolbar
+	button
+	svg {
+	width: 16px;
+	height: 16px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.annotation-toolbar-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 4px;
+	min-width: auto;
+	/* Remove fixed width */
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-annotation-toolbar
+	input[type="color"] {
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.annotation-toolbar-group:last-child {
+	border-right: none;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-left-section {
+	display: flex;
+	/* align-items: center; */
+	gap: 8px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-drawing-tools-column {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .toolbar-separator {
+	width: 1px;
+	height: 100%;
+	background-color: var(--background-modifier-border);
+	margin: 0 8px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .drawing-group {
+	display: flex;
+	align-items: center;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-color-picker-wrapper {
+	display: flex;
+	/* align-items: center; */
+	padding: 2px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-background-color-wrapper {
+	display: flex;
+	align-items: center;
+}
+
+/* 
+.image-converter-annotation-tool-image-annotation-modal .background-alpha-slider {
+    width: 60px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+} */
+
+.image-converter-annotation-tool-image-annotation-modal
+	.preset-button
+	.image-converter-annotation-tool-preset-color {
+	width: 20px;
+	height: 20px;
+	border-radius: 10px;
+	transition: all 0.2s ease;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.preset-button.text-preset
+	.image-converter-annotation-tool-preset-color {
+	position: relative;
+	border-style: solid;
+	border-width: 2px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .color-picker {
+	width: 24px;
+	height: 24px;
+	margin-top: 30px;
+	padding: 0;
+	border: none;
+	border-radius: var(--radius-s);
+	cursor: pointer;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.color-picker::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.color-picker::-webkit-color-swatch {
+	border: none;
+	border-radius: var(--radius-s);
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.color-picker::-moz-color-swatch {
+	border: 2px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+}
+
+.image-converter-annotation-tool-image-annotation-modal .color-picker:hover {
+	opacity: 0.8;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.annotation-toolbar-group {
+	display: flex;
+	gap: 4px;
+	padding: 0 8px;
+	border-right: 1px solid var(--background-modifier-border);
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.annotation-toolbar-group:last-child {
+	border-right: none;
+}
+
+.image-converter-annotation-tool-image-annotation-modal button.is-active {
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.image-converter-annotation-tool-image-annotation-modal button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-canvas-container {
+	position: relative;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-canvas-container
+	textarea {
+	position: absolute;
+	pointer-events: auto;
+}
+
+/* Optional: Add hover effect for delete icon */
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-canvas-container:hover
+	.delete-icon {
+	opacity: 1;
+}
+
+/* Save button styling */
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-annotation-toolbar
+	button.mod-cta {
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-annotation-toolbar
+	button.mod-cta:hover {
+	background-color: var(--interactive-accent-hover);
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 768px) {
+	.image-converter-annotation-tool-image-annotation-modal
+		.image-converter-annotation-tool-annotation-toolbar {
+		padding: 4px;
+		gap: 4px;
+	}
+
+	.image-converter-annotation-tool-image-annotation-modal
+		.image-converter-annotation-tool-annotation-toolbar
+		button {
+		padding: 6px;
+	}
+
+	.image-converter-annotation-tool-image-annotation-modal
+		.image-converter-annotation-tool-annotation-toolbar
+		button
+		svg {
+		width: 14px;
+		height: 14px;
+	}
+
+	.image-converter-annotation-tool-image-annotation-modal .slider-container {
+		min-width: 100px;
+	}
+
+	.image-converter-annotation-tool-image-annotation-modal .brush-controls {
+		flex-direction: column;
+		padding-left: 4px;
+		margin-left: 4px;
+	}
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-control-group {
+	display: flex;
+	gap: 5px;
+	margin-top: 8px;
+	margin-bottom: 2px;
+	align-items: center;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.text-background-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.text-background-controls.is-hidden {
+	display: none;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.mosaic-block-size-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.mosaic-block-size-controls.is-hidden {
+	display: none;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-preset-buttons.is-hidden {
+	display: none;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.image-converter-annotation-tool-preset-color.no-border {
+	border: none;
+}
+
+/* Preset swatch colours, set from ToolbarBuilder.updatePresetButtons() */
+.image-converter-annotation-tool-image-annotation-modal
+	.preset-button
+	.image-converter-annotation-tool-preset-color {
+	background-color: var(--image-converter-preset-fill, transparent);
+	opacity: var(--image-converter-preset-opacity, 1);
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.preset-button
+	.image-converter-annotation-tool-preset-color.has-text-border {
+	border: 2px solid var(--image-converter-preset-border-color);
+}
+
+.image-converter-annotation-tool-image-annotation-modal .text-bg-controls {
+	display: flex;
+	flex-direction: row;
+	align-content: center;
+	flex-wrap: nowrap;
+	align-items: center;
+}
+
+.image-converter-annotation-tool-image-annotation-modal
+	.background-color-picker {
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	cursor: pointer;
+	margin-right: 4px;
+}
+
+.image-converter-annotation-tool-image-annotation-modal .layer-controls {
+	display: flex;
+	flex-direction: row;
+	align-content: center;
+	flex-wrap: nowrap;
+	align-items: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ */
+/* ------------------------------ CROP ------------------------------ */
+/* ------------------------------------------------------------------ */
+
+/* CROP */
+.crop-tool-modal .modal {
+	position: fixed;
+	/* Centred; Crop.ts sets the width and height */
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	border-radius: var(--radius-m);
+	padding: 0;
+	overflow: hidden;
+	background-color: var(--background-primary);
+	box-shadow: var(--shadow-l);
+	animation: modalOpen 200ms ease-out;
+	/* margin-top: auto; */
+}
+
+.crop-tool-modal .crop-modal-wrapper {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	background-color: var(--background-primary);
+	border-radius: var(--radius-m);
+}
+
+.crop-tool-modal .crop-modal-header {
+	padding: var(--size-4-4);
+	/* background-color: var(--background-secondary);
+    border-bottom: 1px solid var(--background-modifier-border); */
+}
+
+.crop-tool-modal .crop-modal-header h2 {
+	margin: 0;
+	font-size: 1.5em;
+}
+
+.crop-tool-modal .crop-container {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	/* overflow: hidden; Contain the overlay */
+}
+
+.crop-tool-modal .crop-original-image {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+	display: block;
+	margin: auto;
+}
+
+/* Remove the separate overlay div since we're using box-shadow */
+.crop-tool-modal .crop-overlay {
+	display: none;
+}
+
+.crop-tool-modal .selection-area {
+	position: absolute;
+	border: 2px solid var(--interactive-accent);
+	box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+	pointer-events: auto;
+	cursor: move;
+	z-index: 2;
+}
+
+.crop-tool-modal .resize-handle {
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	background-color: #fff;
+	border: 1px solid #00a8ff;
+	border-radius: 50%;
+}
+
+/* Position handles */
+.crop-tool-modal .nw-resize {
+	top: -5px;
+	left: -5px;
+	cursor: nw-resize;
+}
+
+.crop-tool-modal .n-resize {
+	top: -5px;
+	left: 50%;
+	transform: translateX(-50%);
+	cursor: n-resize;
+}
+
+.crop-tool-modal .ne-resize {
+	top: -5px;
+	right: -5px;
+	cursor: ne-resize;
+}
+
+.crop-tool-modal .w-resize {
+	top: 50%;
+	left: -5px;
+	transform: translateY(-50%);
+	cursor: w-resize;
+}
+
+.crop-tool-modal .e-resize {
+	top: 50%;
+	right: -5px;
+	transform: translateY(-50%);
+	cursor: e-resize;
+}
+
+.crop-tool-modal .sw-resize {
+	bottom: -5px;
+	left: -5px;
+	cursor: sw-resize;
+}
+
+.crop-tool-modal .s-resize {
+	bottom: -5px;
+	left: 50%;
+	transform: translateX(-50%);
+	cursor: s-resize;
+}
+
+.crop-tool-modal .se-resize {
+	bottom: -5px;
+	right: -5px;
+	cursor: se-resize;
+}
+
+/* Perspective correction */
+
+.crop-tool-modal .perspective-container {
+	display: flex;
+	gap: 1px;
+	margin-left: 8px;
+}
+
+.crop-tool-modal .transform-button.active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-color: var(--interactive-accent);
+}
+
+.crop-tool-modal .selection-area.is-hidden {
+	display: none;
+}
+
+.crop-tool-modal .perspective-preview {
+	transform-origin: 0 0;
+}
+
+.crop-tool-modal .perspective-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 4;
+}
+
+.crop-tool-modal .perspective-svg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	pointer-events: none;
+}
+
+.crop-tool-modal .perspective-dim {
+	fill: rgba(0, 0, 0, 0.5);
+}
+
+.crop-tool-modal .perspective-quad {
+	fill: none;
+	stroke: var(--interactive-accent);
+	stroke-width: 2;
+}
+
+.crop-tool-modal .perspective-quad.invalid {
+	stroke: var(--text-error, #e93147);
+	stroke-dasharray: 6 4;
+}
+
+.crop-tool-modal .perspective-handle {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	background-color: #fff;
+	border: 2px solid var(--interactive-accent);
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	cursor: grab;
+	z-index: 5;
+	touch-action: none;
+}
+
+.crop-tool-modal .perspective-handle:active {
+	cursor: grabbing;
+}
+
+.crop-tool-modal .perspective-toolbar {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: flex;
+	gap: 8px;
+	z-index: 5;
+}
+
+.crop-tool-modal .perspective-toolbar button {
+	padding: var(--size-4-1) var(--size-4-3);
+	border-radius: var(--radius-s);
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+	border: 1px solid var(--background-modifier-border);
+	background-color: var(--interactive-normal);
+	color: var(--text-normal);
+	cursor: pointer;
+}
+
+.crop-tool-modal .perspective-toolbar button:hover {
+	background-color: var(--interactive-hover);
+}
+
+.crop-tool-modal .perspective-toolbar .perspective-apply-button {
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-color: var(--interactive-accent);
+}
+
+.crop-tool-modal .perspective-toolbar .perspective-apply-button:hover {
+	background-color: var(--interactive-accent-hover);
+}
+
+.crop-tool-modal .perspective-toolbar .perspective-apply-button.is-disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.crop-tool-modal .crop-modal-buttons {
+	padding: var(--size-4-2);
+	border-top: 1px solid var(--background-modifier-border);
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--size-2-3);
+	background-color: var(--background-secondary);
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 3;
+}
+
+.crop-tool-modal .crop-modal-buttons button {
+	padding: var(--size-4-1) var(--size-4-3);
+	border-radius: var(--radius-s);
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+	border: 1px solid var(--background-modifier-border);
+	background-color: var(--interactive-normal);
+	color: var(--text-normal);
+	cursor: pointer;
+	min-width: 70px;
+}
+
+.crop-tool-modal .crop-modal-buttons button:hover {
+	background-color: var(--interactive-hover);
+}
+
+/* Make the Save button more prominent */
+.crop-tool-modal .crop-modal-buttons button:first-child {
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-color: var(--interactive-accent);
+}
+
+.crop-tool-modal .crop-modal-buttons button:first-child:hover {
+	background-color: var(--interactive-accent-hover);
+}
+
+.crop-tool-modal .crop-modal-content {
+	flex: 1;
+	overflow: hidden;
+	position: relative;
+	padding: 16px;
+}
+
+/* Aspect ratio */
+
+.crop-tool-modal .aspect-ratio-controls {
+	padding: 8px 0px;
+	border-bottom: 1px solid var(--background-modifier-border);
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.crop-tool-modal .ratio-buttons-container {
+	display: flex;
+	gap: 8px;
+}
+
+.crop-tool-modal .custom-ratio-container {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-left: auto;
+	margin-right: 0;
+}
+
+.crop-tool-modal .aspect-ratio-button {
+	padding: 4px 8px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background: var(--background-secondary);
+	cursor: pointer;
+}
+
+.crop-tool-modal .aspect-ratio-button:hover {
+	background: var(--background-modifier-hover);
+}
+
+.crop-tool-modal .aspect-ratio-button.active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.crop-tool-modal .custom-ratio-input {
+	width: 40px;
+	height: 24px;
+	padding: 2px 4px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background: var(--background-primary);
+	text-align: center;
+}
+
+.crop-tool-modal .custom-ratio-input:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+}
+
+/* Remove spinner buttons from number inputs */
+.crop-tool-modal .custom-ratio-input::-webkit-outer-spin-button,
+.crop-tool-modal .custom-ratio-input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.crop-tool-modal .custom-ratio-input[type="number"] {
+	appearance: textfield;
+	-moz-appearance: textfield;
+}
+
+/* Rotate / Flip */
+.crop-tool-modal .transform-controls {
+	display: flex;
+	margin-left: 0;
+	margin-right: auto;
+}
+
+.crop-tool-modal .rotate-container,
+.crop-tool-modal .flip-container {
+	display: flex;
+	gap: 1px;
+}
+
+.crop-tool-modal .transform-button {
+	padding: 4px 8px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background: var(--background-secondary);
+	cursor: pointer;
+	font-size: 18px;
+	line-height: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+}
+
+.crop-tool-modal .transform-button:hover {
+	background: var(--background-modifier-hover);
+}
+
+/* Rotate / Zoom slider */
+.crop-tool-modal .image-controls {
+	display: flex;
+	gap: 20px;
+	padding: 6px 0px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.crop-tool-modal .control-group {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 1;
+}
+
+.crop-tool-modal .control-label {
+	min-width: 10px;
+	font-weight: var(--font-medium);
+}
+
+.crop-tool-modal .slider {
+	flex: 1;
+	height: 6px;
+	appearance: none;
+	-webkit-appearance: none;
+	background: var(--background-modifier-border);
+	border-radius: 3px;
+	outline: none;
+}
+
+.crop-tool-modal .slider::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--interactive-accent);
+	cursor: pointer;
+	border: none;
+}
+
+.crop-tool-modal .slider::-moz-range-thumb {
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--interactive-accent);
+	cursor: pointer;
+	border: none;
+}
+
+.crop-tool-modal .rotation-value,
+.crop-tool-modal .zoom-value {
+	min-width: 5px;
+	text-align: right;
+}
+
+/* Mobile-specific styles */
+@media screen and (max-width: 768px) {
+	.crop-tool-modal .modal {
+		width: calc(100% - var(--size-4-4));
+		height: calc(100% - var(--size-4-4));
+		max-height: 90vh;
+		margin: var(--size-4-2);
+	}
+
+	.crop-tool-modal .crop-modal-header {
+		padding: var(--size-4-2);
+	}
+
+	.crop-tool-modal .crop-modal-buttons {
+		padding: var(--size-4-2);
+	}
+}
+
+/* Animation for modal opening */
+
+/* @keyframes modalOpen {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+} */
+/* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+
+/* ------------------------------DRAG-resize----------------------- */
+
+/* Apply vertical-align only when image is aligned */
+
+/* THIS IS NEEDED to PREVENT CONTENT SHIFT WHEN HOVERING OVER IMAGE */
+.internal-embed.image-embed img {
+	vertical-align: bottom;
+}
+
+.image-resize-container {
+	position: relative;
+	/*  Needed for absolute positioning of the pseudo-element */
+	display: inline-block;
+	font-size: 0;
+	line-height: 0;
+	margin: 0px;
+	vertical-align: bottom;
+	max-width: fit-content;
+}
+
+.image-resize-container::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	border: 1px solid var(--background-modifier-hover);
+	/* Use Obsidian's hover border color */
+	transition: opacity 0.2s ease;
+	/* Smooth transition for visibility */
+	pointer-events: none;
+	/* Ensures the pseudo-element doesn't interfere with interactions */
+	margin: 0;
+}
+
+.image-resize-container:hover::before {
+	opacity: 0.5;
+	/* Show border on hover */
+}
+
+/* .image-resize-container {
+    display: inline-block;
+    position: relative;
+    margin: 0px;
+    border: 1.5px solid rgba(153, 115, 247, 0.507);
+    line-height: 0;
+} */
+
+/* ------ EXTERNAL   */
+/* Style for external images when hovered (updated for transparency) */
+.image-resize-border {
+	position: relative;
+	outline: 2px solid var(--background-modifier-hover);
+	resize: both;
+	overflow: hidden;
+}
+
+.image-resize-border:hover {
+	cursor: default;
+}
+
+/* Style for external images when resizing is active. ImageResizer also sets
+   the cursor inline, as it does for the edge cursors, which an inline style beats */
+.image-resize-border.resizing {
+	cursor: grabbing;
+	user-select: none; /* Prevent accidental text selection */
+}
+
+/* Style for internal image container when resizing is active */
+.image-resize-container.resizing {
+	cursor: grabbing;
+	user-select: none;
+}
+
+/* --------- */
+
+.image-resize-handle {
+	position: absolute;
+	width: 8px;
+	height: 8px;
+	/* padding: 1px;    Create larger invisible hit area */
+	background-color: var(--background-secondary);
+	border: 1px solid var(--interactive-accent);
+	/* Obsidian's UI element border color */
+	border-radius: 2px;
+	cursor: grab;
+	opacity: 0;
+	pointer-events: none;
+	/* Make handles non-clickable by default */
+	/* box-shadow: 0 0 0 1.5px var(--background-modifier-border-hover); */
+	transform: translateZ(0);
+	transition:
+		opacity 0.2s ease,
+		transform 0.1s ease;
+	/* Smooth transitions */
+	z-index: 2;
+	/* Ensure handles are visible above the image */
+}
+
+.image-resize-handle-nw {
+	top: 0px;
+	left: 0px;
+	cursor: nwse-resize;
+}
+
+.image-resize-handle-ne {
+	top: 0px;
+	right: 0px;
+	cursor: nesw-resize;
+}
+
+.image-resize-handle-sw {
+	bottom: 0px;
+	left: 0px;
+	cursor: nesw-resize;
+}
+
+.image-resize-handle-se {
+	bottom: 0px;
+	right: 0px;
+	cursor: nwse-resize;
+}
+
+.image-resize-handle-n {
+	top: 0px;
+	left: 50%;
+	margin-left: -6px;
+	/* Half of handle width to center */
+	cursor: ns-resize;
+}
+
+.image-resize-handle-s {
+	bottom: 0px;
+	left: 50%;
+	margin-left: -6px;
+	/* Half of handle width to center */
+	cursor: ns-resize;
+}
+
+.image-resize-handle-e {
+	right: 0px;
+	top: 50%;
+	margin-top: -6px;
+	/* Half of handle height to center */
+	cursor: ew-resize;
+}
+
+.image-resize-handle-w {
+	left: 0px;
+	top: 50%;
+	margin-top: -6px;
+	/* Half of handle height to center */
+	cursor: ew-resize;
+}
+
+/* Make handles visible on container hover */
+/* Handle Visibility on Hover */
+.image-resize-container:hover .image-resize-handle,
+.image-resize-border:hover .image-resize-handle {
+	opacity: 1;
+	pointer-events: auto;
+	/* Clickable on hover */
+}
+
+/* Enhance handle hover effects */
+.image-resize-handle:hover {
+	background-color: var(--interactive-hover);
+	transform: scale(1.1);
+	/* Subtle scale increase on hover */
+}
+
+/* Active resize state: handles stay visible when the pointer leaves the image */
+.image-resize-container.resizing .image-resize-handle {
+	opacity: 1;
+}
+
+/* ------------------------------------------------------------------- */
+/* ------------------------------------------------------------------- */
+
+/* --- Map View Compatibility --- */
+.map-view-main .image-resize-container {
+	display: none;
+}
+
+.map-view-main .image-resize-border {
+	outline: none;
+}
+
+/* ------------------------------------------------------------------- */
+/* ------------------------------------------------------------------- */
+
+/* ---------------------- IMAGE ALIGNMENT --------------------------- */
+/* ------------------------------------------------------------------ */
+/* The alignment classes go on the image, on its embed (.image-embed), and on the resize
+   container that wraps the image while it is hovered.
+   - The embed is laid out: floated for wrapping, otherwise placed left, centred or right.
+     An external image in Reading view has no embed, so it is laid out itself.
+   - Inside the embed, the image (and the resize container) gets no margin, so hovering
+     never moves it. A left or right aligned image floats to that side, which a theme's
+     auto margins on images (Blue Topaz, Shimmering Focus) cannot change: auto margins on
+     a float are 0. A centred one keeps auto margins.
+   - The embed's margins are the sum of what the embed and the image each had before, so
+     the gaps around an image are unchanged.
+   No !important: these rules are specific enough to win over themes that style image
+   embeds, such as a full-width embed (0,5,1) or centred images (0,6,2). */
+
+/* General styles for image positioning (using flexbox) - apply to containers */
+.image-position-left {
+	justify-content: flex-start; /* Align to the left */
+}
+
+.image-position-center {
+	justify-content: center; /* Align to the center */
+}
+
+.image-position-right {
+	justify-content: flex-end; /* Align to the right */
+}
+
+/* General styles for wrapping - apply to containers */
+.image-wrap {
+	float: left; /* Allow text to wrap.  Apply to the image itself. */
+	margin-right: 10px; /* Add spacing. Apply to the image. */
+	clear: left; /* Ensure it clears previous floats.  Apply to the image. */
+}
+
+.image-no-wrap {
+	float: none; /* Prevent text wrapping. Apply to the image itself. */
+	clear: both; /* Clear any previous floats */
+}
+
+/* Styles for internal embeds to control alignment without affecting image size */
+.internal-embed.image-embed.image-position-left {
+	text-align: left;
+}
+
+.internal-embed.image-embed.image-position-center {
+	text-align: center;
+}
+
+.internal-embed.image-embed.image-position-right {
+	text-align: right;
+}
+
+/* ===== Inside an aligned embed: the image and, while hovered, the resize container ===== */
+
+.image-embed:is(.image-wrap, .image-no-wrap) :is(img, .image-resize-container) {
+	display: block;
+	float: none;
+	clear: none;
+	margin: 0;
+}
+
+.image-embed.image-position-left:is(.image-wrap, .image-no-wrap) :is(img, .image-resize-container) {
+	float: left;
+}
+
+.image-embed.image-position-right:is(.image-wrap, .image-no-wrap) :is(img, .image-resize-container) {
+	float: right;
+}
+
+.image-embed.image-position-center:is(.image-wrap, .image-no-wrap) :is(img, .image-resize-container) {
+	margin: 0 auto;
+}
+
+/* Obsidian 1.13+ wraps the image in .image-wrapper, an inline flex box. An inline block
+   instead holds the floated image, and sits on the line the same way.
+   - Its width is the image's: Baseline and Cupertino give the wrapper of an embed without a
+     width attribute width: 100% (0,7,1), which made a floated embed as wide as the line.
+   - vertical-align: top leaves no room for descenders under it, which themes that make the
+     embed a block (Baseline, Cupertino) showed as about 7px more below a wrapped image.
+   The note tab's [data-type="markdown"] makes this (0,9,0) */
+.workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.mod-cm6 .cm-content, .markdown-reading-view .markdown-preview-view) .image-embed:is(.image-wrap, .image-no-wrap):is(.image-position-left, .image-position-center, .image-position-right) > .image-wrapper {
+	display: inline-block;
+	width: auto;
+	vertical-align: top;
+}
+
+/* ===== Live Preview: the embed is as wide as its image, and holds the floated image ===== */
+/* The note tab's [data-type="markdown"] makes these (0,8,0): Baseline and Cupertino give an embed
+   without a width attribute width: 100% (0,6,1) */
+
+/* Left alignment WITH wrapping */
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-content .image-embed.image-wrap.image-position-left {
+	width: fit-content;
+	float: left;
+	margin: 0 2em 1em 0;
+	clear: left;
+}
+
+/* Right alignment WITH wrapping */
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-content .image-embed.image-wrap.image-position-right {
+	width: fit-content;
+	float: right;
+	margin: 0 0 1em 2em;
+	clear: right;
+}
+
+/* Left alignment WITHOUT wrapping */
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-content .image-embed.image-no-wrap.image-position-left {
+	display: flow-root;
+	width: fit-content;
+	margin: 0 auto 0 0;
+	clear: both;
+	float: none;
+}
+
+/* Right alignment WITHOUT wrapping */
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-content .image-embed.image-no-wrap.image-position-right {
+	display: flow-root;
+	width: fit-content;
+	margin: 0 0 0 auto;
+	clear: both;
+	float: none;
+}
+
+/* Center alignment (always no wrap) */
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-content .image-embed.image-position-center:is(.image-wrap, .image-no-wrap) {
+	display: flow-root;
+	width: fit-content;
+	margin: 0 auto;
+	clear: both;
+	float: none;
+	text-align: center;
+}
+
+/* ===== Live Preview: lists, quotes and indented lines beside an image aligned left with wrapping ===== */
+/* Obsidian gives a list or quote line, and a line that starts with a tab or spaces, a hanging
+   indent (padding-inline-start and a negative text-indent). It measures it with the line's
+   indent cleared, as where its "- ", "> " or leading tab ends. A left float pushed that point
+   right:
+   - Bullets and quote marks sat in the gap beside the image, and once Obsidian measured the
+     line again (on typing in it, or hovering the image) its bullet and text were drawn over
+     the image.
+   - An image in an indented line, such as a line under a list item indented like its text,
+     was measured into its own line's indent. The line, and the image with it, moved right by
+     the image's width, and the list items beside it were squeezed into what was left, a
+     letter or two wide.
+   The plugin marks an indented line with .image-converter-indented-line (see
+   ImageAlignmentIndentedLines.ts): Obsidian gives it no class, and the indentation guides that
+   mark its tabs can be turned off. Code block lines are left out, because Obsidian gives them no
+   hanging indent.
+   - A list, quote or indented line is laid out as its own block (flow-root), which sits next
+     to the float instead of flowing under it, so its marker starts after the image and the
+     measured indent stays right. Its width is auto, so it narrows beside the image: a theme
+     that sets a width on lines (Minimal, 0,6,1) would push it below instead. A line that holds
+     a wrapped image is left out: as its own block, it would keep the image to itself and stop
+     the lines below from wrapping. It is its own block only while Obsidian measures it, which
+     Obsidian does with the line's padding-inline-start cleared, so an image wrapped on the
+     left in a line above it is not measured into its indent. Measured that way, the indent
+     pulled the line's first text back over the image.
+   - Such a line must never be moved down as a whole, which a block does when it does not fit
+     beside a float: CodeMirror places lines by their heights, so it would not know about the
+     space above the line, and clicks on the line and every line after it would land on other
+     lines. So a wrapped image in a list, quote or indented line is placed below any wrapped
+     image still beside it (clear: both), instead of beside it with a narrow gap between them
+     that the list lines below would not fit in. A line is still moved down when the room left
+     beside wrapped images is narrower than its indent: beside an image wrapped on the left
+     that takes nearly the whole line, or between two that sit side by side outside a list.
+     Such images leave no room for text anyway.
+   - An image in such a line starts one line down, and shape-outside leaves that first line
+     free, so the line's own marker and indent stay where they are. The line's height is taken
+     on the line, as a registered <length>, because some themes give image embeds
+     line-height: 0 (Cupertino), where the embed's own 1lh would be 0.
+   The note tab's [data-type="markdown"] makes the image rules (0,10,0), so their margin-top and
+   clear win over the wrapped embed's own (0,8,0). The fallback before 1lh is for an Obsidian older
+   than Chromium 109 */
+@property --image-converter-line-height {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-content:has(> .cm-line > .image-embed.image-wrap.image-position-left) > :is(.HyperMD-list-line, .HyperMD-quote, .image-converter-indented-line:not(.HyperMD-codeblock)):not(:has(> .image-embed.image-wrap)) {
+	display: flow-root;
+	width: auto;
+}
+
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-content:has(> .cm-line > .image-embed.image-wrap.image-position-left) > :is(.HyperMD-list-line, .HyperMD-quote, .image-converter-indented-line:not(.HyperMD-codeblock)):has(> .image-embed.image-wrap):not([style*="padding-inline-start"]) {
+	display: flow-root;
+	width: auto;
+}
+
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-content > :is(.HyperMD-list-line, .HyperMD-quote, .image-converter-indented-line:not(.HyperMD-codeblock)):has(> .image-embed.image-wrap.image-position-left) {
+	--image-converter-line-height: calc(var(--line-height-normal) * 1em);
+	--image-converter-line-height: 1lh;
+}
+
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-content > :is(.HyperMD-list-line, .HyperMD-quote, .image-converter-indented-line:not(.HyperMD-codeblock)) > .image-embed.image-wrap.image-position-left {
+	margin-top: var(--image-converter-line-height);
+	shape-outside: inset(var(--image-converter-line-height) 0 0 0);
+}
+
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-content > :is(.HyperMD-list-line, .HyperMD-quote, .image-converter-indented-line:not(.HyperMD-codeblock)) > .image-embed.image-wrap:is(.image-position-left, .image-position-right) {
+	clear: both;
+}
+
+/* ===== Reading view ===== */
+
+/* Left alignment WITH wrapping */
+.markdown-reading-view .markdown-preview-view.markdown-rendered .image-embed.image-wrap.image-position-left {
+	width: fit-content;
+	float: left;
+	margin: 0 2em 1em 0;
+	clear: left;
+}
+
+/* Right alignment WITH wrapping */
+.markdown-reading-view .markdown-preview-view.markdown-rendered .image-embed.image-wrap.image-position-right {
+	width: fit-content;
+	float: right;
+	margin: 0 0 1em 2em;
+	clear: right;
+}
+
+/* Without wrapping, the embed spans the line and holds the floated image. The margins
+   place a captioned embed, which is only as wide as its image */
+.markdown-reading-view .markdown-preview-view.markdown-rendered .image-embed.image-no-wrap.image-position-left {
+	display: flow-root;
+	margin: 0 auto 0 0;
+	clear: both;
+	float: none;
+}
+
+.markdown-reading-view .markdown-preview-view.markdown-rendered .image-embed.image-no-wrap.image-position-right {
+	display: flow-root;
+	margin: 0 0 0 auto;
+	clear: both;
+	float: none;
+}
+
+/* Center alignment (always no wrap) */
+.markdown-reading-view .markdown-preview-view.markdown-rendered .image-embed.image-position-center:is(.image-wrap, .image-no-wrap) {
+	display: flow-root;
+	margin: 0 auto;
+	clear: both;
+	float: none;
+	text-align: center;
+}
+
+/* A wrapped image in a list item or quote is placed below any wrapped image still beside it, as
+   in Live Preview, instead of beside it with a narrow gap between them that the list's text is
+   squeezed into. (0,6,1), over the wrapped embed's own clear (0,6,0) */
+.markdown-reading-view .markdown-preview-view.markdown-rendered :is(li, blockquote) .image-embed.image-wrap:is(.image-position-left, .image-position-right) {
+	clear: both;
+}
+
+/* ===== An image without an embed (an external image in Reading view) ===== */
+/* :not(.image-embed img) leaves out images inside an embed, which the embed lays out.
+   The tab's [data-type="markdown"] makes these rules (0,9,2) and (0,8,2): themes center bare images
+   with selectors as strong as (0,7,2) (Blue Topaz: margin-left and margin-right auto), which made a
+   right-aligned image centred and left a wrapped one without its gap */
+
+/* Left alignment WITH wrapping */
+.workspace-leaf-content[data-type="markdown"] :is(.markdown-reading-view .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) img.image-converter-aligned.image-wrap.image-position-left:not(.image-embed img) {
+	float: left;
+	margin: 0 2em 1em 0;
+	clear: left;
+}
+
+/* Right alignment WITH wrapping */
+.workspace-leaf-content[data-type="markdown"] :is(.markdown-reading-view .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) img.image-converter-aligned.image-wrap.image-position-right:not(.image-embed img) {
+	float: right;
+	margin: 0 0 1em 2em;
+	clear: right;
+}
+
+/* Left and right alignment WITHOUT wrapping */
+.workspace-leaf-content[data-type="markdown"] :is(.markdown-reading-view .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) img.image-converter-aligned.image-no-wrap.image-position-left:not(.image-embed img) {
+	display: block;
+	margin: 0 auto 0 0;
+	clear: both;
+	float: none;
+}
+
+.workspace-leaf-content[data-type="markdown"] :is(.markdown-reading-view .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) img.image-converter-aligned.image-no-wrap.image-position-right:not(.image-embed img) {
+	display: block;
+	margin: 0 0 0 auto;
+	clear: both;
+	float: none;
+}
+
+/* Center alignment (always no wrap) */
+.workspace-leaf-content[data-type="markdown"] :is(.markdown-reading-view .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) img.image-converter-aligned.image-position-center:not(.image-embed img) {
+	display: block;
+	margin: 0 auto;
+	clear: both;
+	float: none;
+}
+
+/* In a list item or quote, below any wrapped image still beside it, as an embed is. (0,9,3), over
+   the rules above (0,9,2) */
+.workspace-leaf-content[data-type="markdown"] .markdown-reading-view .markdown-preview-view.markdown-rendered :is(li, blockquote) img.image-converter-aligned.image-wrap:is(.image-position-left, .image-position-right):not(.image-embed img) {
+	clear: both;
+}
+
+/* ===== An aligned image without a width shows at its own size ===== */
+/* Some themes stretch images without a width across the line: Baseline always (0,6,2),
+   Minimal with its full-width media option (0,6,1). Left, centre and right then all looked
+   the same. An aligned image keeps its own size, up to the line's width. A width from the
+   link (the width attribute) or from resizing (an inline style) still applies, and so does
+   a theme's press-to-zoom, which styles the image while it or its embed is :active */
+:is(.markdown-reading-view .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .image-embed:is(.image-wrap, .image-no-wrap):not(:active) img.image-converter-aligned:not([width]),
+:is(.markdown-reading-view .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) img.image-converter-aligned:not([width]):not(:active):not(.image-embed img) {
+	width: auto;
+}
+
+/* ===== A wrapped image takes clicks over its whole area ===== */
+/* Obsidian gives list lines (Live Preview) and list items (Reading view) position: relative,
+   and a positioned box is painted, and takes clicks, above a float. So in a list, the lines
+   after a wrapped image covered it, and clicks and right-clicks there went to the text.
+   position: relative without offsets moves nothing, and z-index: 1 lifts the image above them.
+   :where() keeps this rule weak (0,3,0 and 0,3,2), so a theme's press-to-zoom, which makes the
+   embed or image position: fixed while it is :active (Lorens 0,5,1, Blue Topaz 0,4,2), wins */
+:where(.markdown-source-view.mod-cm6 .cm-content, .markdown-reading-view .markdown-preview-view.markdown-rendered) .image-embed.image-wrap:is(.image-position-left, .image-position-right),
+:where(.markdown-reading-view .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) img.image-wrap:is(.image-position-left, .image-position-right):not(.image-embed img) {
+	position: relative;
+	z-index: 1;
+}
+
+/* ===== An image with a width and a height keeps its shape when its line narrows ===== */
+/* A link's size, such as ![[image.png|257x740]], becomes the image's width and height attributes.
+   Obsidian narrows an image to its line (max-width: 100%) and keeps the height, so in a narrow window,
+   a list line or beside a wrapped image it was squeezed: 120x740. height: auto with the link's own
+   shape scales it down instead, and at full width it is the link's size, as before. The shape is the
+   link's, not the file's, so a link stretched on purpose stays stretched.
+   :where() keeps this at (0,0,1), above only the attributes, so a theme that sizes images wins.
+   attr() with a type needs Chromium 133: an older Obsidian installer keeps Obsidian's own behaviour */
+@supports (aspect-ratio: attr(width type(<number>)) / attr(height type(<number>))) {
+	:where(.markdown-source-view.mod-cm6, .markdown-rendered) img:where([width][height]) {
+		height: auto;
+		aspect-ratio: attr(width type(<number>)) / attr(height type(<number>));
+	}
+}
+
+/* --- List Handle Position --- */
+/* Reset line-height - probably not needed anymore */
+/* .cm-line .image-resize-container li {
+    line-height: normal;
+} */
+
+/* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+
+/* ---------------------- MODAL - BATCH PROCESSING ------------------- */
+
+/* Convert current note */
+/* //////////////////////////////////////////////// */
+.image-convert-modal {
+	padding: 1rem;
+}
+
+.image-convert-modal .image-counts-display-container {
+	margin-top: 20px;
+	text-align: center;
+	/* Center-align the counts */
+}
+
+.image-counts-display {
+	width: fit-content;
+	margin-left: auto;
+	margin-right: auto;
+	text-align: center;
+}
+
+.image-convert-modal .modal-subtitle {
+	font-size: 0.9em;
+	color: #666;
+}
+
+.image-convert-modal .modal-header {
+	text-align: center;
+	margin-bottom: 1rem;
+}
+
+.image-convert-modal .modal-subtitle {
+	margin-top: -18px;
+}
+
+.image-convert-modal .modal-warning {
+	margin-top: -10px;
+	padding: 20px;
+	border-radius: 10px;
+	background-color: var(--background-secondary);
+}
+
+.image-convert-modal .settings-container {
+	margin-top: 1rem;
+}
+
+.image-convert-modal .button-container {
+	margin-top: 1rem;
+	text-align: center;
+}
+
+.image-convert-modal .resize-input-setting,
+.image-convert-modal .enlarge-reduce-setting {
+	margin-top: 1em;
+}
+
+.image-convert-modal .conditional-settings {
+	margin-top: 1em;
+	padding: 1em;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+}
+
+.image-convert-modal .image-converter-ignore-folders-help {
+	margin: -0.35rem 0 0.75rem;
+}
+
+.image-convert-modal .image-converter-ignore-folders-help-summary {
+	cursor: pointer;
+	color: var(--text-muted);
+	font-size: 0.9em;
+}
+
+.image-convert-modal .image-converter-ignore-folders-help-content {
+	margin-top: 8px;
+	padding-left: 12px;
+	border-left: 2px solid var(--background-modifier-border);
+	color: var(--text-muted);
+	font-size: 0.9em;
+}
+
+/* ============================================ */
+/* COMPACT SINGLE-COLUMN LAYOUT STYLES */
+/* ============================================ */
+
+/* Rules that must win over Obsidian's own setting, button and dropdown styles
+   are scoped to the modal's content element,
+   .modal-content.image-converter-preset-selection-modal, for specificity */
+
+/* Main compact container */
+.image-converter-compact-container {
+	max-width: -webkit-fill-available;
+	margin: 0 auto;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+}
+
+/* Compact header */
+.image-converter-compact-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-bottom: 16px;
+	/* border-bottom: 1px solid var(--background-modifier-border); */
+	/* gap: 12px; */
+	max-width: 100%;
+	overflow: hidden;
+}
+
+.image-converter-compact-title {
+	margin: 0;
+	font-size: 1.4em;
+	font-weight: 600;
+	/* flex: 1 1 auto; */
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Variables button in header */
+.image-converter-variables-header {
+	flex: 0 0 auto;
+	order: 2;
+}
+
+.modal-content.image-converter-preset-selection-modal .image-converter-variables-header .setting-item {
+	padding: 0;
+	border: none;
+	margin: 0;
+	min-height: auto;
+}
+
+.modal-content.image-converter-preset-selection-modal .image-converter-variables-header-btn {
+	font-size: 0.85em;
+	padding: 4px 10px;
+	height: auto;
+	min-height: 26px;
+	white-space: nowrap;
+}
+
+/* Global preset dropdown in header */
+.image-converter-global-mini {
+	flex: 0 0 auto;
+	min-width: 110px;
+	/* max-width: 140px; */
+	order: 3;
+}
+
+.image-converter-compact-inputs {
+	display: flex;
+	/* flex-direction: column; */
+	gap: 6px;
+}
+
+/* NEW LAYOUT: Two-row structure for folder/filename groups */
+.image-converter-compact-input-group {
+	padding: 4px;
+	background: var(--background-secondary);
+	border-radius: 8px;
+	border: 1px solid var(--background-modifier-border);
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 260px;
+	max-width: 260px;
+	overflow: hidden;
+}
+
+/* Row 1: Label and Dropdown on same line */
+.image-converter-label-dropdown-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.image-converter-group-label {
+	font-weight: 500;
+	font-size: 0.735em;
+	color: var(--text-faint);
+	flex-shrink: 0;
+	max-width: 100px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.image-converter-preset-dropdown-container {
+	flex: 0 0 auto;
+	min-width: 140px;
+	max-width: 100%;
+	overflow: hidden;
+}
+
+.modal-content.image-converter-preset-selection-modal .image-converter-preset-dropdown-setting {
+	padding: 0;
+	border: none;
+	margin: 0;
+}
+
+.image-converter-preset-dropdown-setting .setting-item {
+	padding: 0;
+	border: none;
+	margin: 0;
+	min-height: auto;
+}
+
+.modal-content.image-converter-preset-selection-modal .image-converter-preset-dropdown-setting .setting-item-control {
+	margin-left: 0;
+}
+
+.modal-content.image-converter-preset-selection-modal .image-converter-preset-dropdown-setting-item {
+	padding: 0;
+	border: none;
+	margin: 0;
+	min-height: auto;
+}
+
+/* Compact dropdown styling for folder and filename dropdowns */
+.modal-content.image-converter-preset-selection-modal .image-converter-compact-dropdown {
+	height: 24px;
+	font-size: 12px;
+	padding: 2px 8px;
+	border-radius: var(--radius-s);
+	border: 1px solid var(--background-modifier-border);
+	background-color: var(--background-secondary);
+	color: var(--text-normal);
+	min-width: 120px;
+	max-width: 160px;
+	box-sizing: border-box;
+	line-height: 1.2;
+	/* Remove the native dropdown arrow completely */
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	/* Add custom arrow that adapts to theme */
+	background-image: var(--icon-dropdown);
+	background-repeat: no-repeat;
+	background-position: right 6px center;
+	background-size: 12px;
+	padding-right: 24px; /* Make room for our custom arrow */
+}
+
+/* Fallback for custom arrow if Obsidian doesn't provide the icon variable */
+.modal-content.image-converter-preset-selection-modal .image-converter-compact-dropdown:not([style*="--icon-dropdown"]) {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+/* Light theme specific arrow */
+.theme-light .modal-content.image-converter-preset-selection-modal .image-converter-compact-dropdown {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+/* Dark theme specific arrow */
+.theme-dark .modal-content.image-converter-preset-selection-modal .image-converter-compact-dropdown {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23aaaaaa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+/* Hover state for compact dropdown */
+.modal-content.image-converter-preset-selection-modal .image-converter-compact-dropdown:hover {
+	background-color: var(--background-modifier-hover);
+	border-color: var(--interactive-accent);
+}
+
+/* Focus state for compact dropdown */
+.modal-content.image-converter-preset-selection-modal .image-converter-compact-dropdown:focus {
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--interactive-accent-alpha);
+	outline: none;
+}
+
+/* Row 2: Full-width input field */
+.image-converter-input-row {
+	width: 100%;
+}
+
+.image-converter-input-row .setting-item {
+	padding: 0;
+	border: none;
+	margin: 0;
+	width: 100%;
+}
+
+.modal-content.image-converter-preset-selection-modal .image-converter-input-row .setting-item-control {
+	margin-left: 0;
+	width: 100%;
+}
+
+/* Override default Obsidian setting-item spacing */
+.modal-content.image-converter-preset-selection-modal .image-converter-input-row .setting-item > *:first-child {
+	margin-inline-end: 0;
+}
+
+/* Through its setting, so the border outranks the modal's input:hover and :focus rules below */
+.modal-content.image-converter-preset-selection-modal .image-converter-text-setting-item .image-converter-full-width-input {
+	width: 100%;
+	height: 32px;
+	padding: 6px 12px;
+	border-radius: 4px;
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+	font-size: var(--font-ui-small);
+	box-sizing: border-box;
+}
+
+/* Additional styling for the new text and preset setting items */
+.modal-content.image-converter-preset-selection-modal .image-converter-text-setting-item {
+	padding: 0;
+	border: none;
+	margin: 0;
+	min-height: auto;
+}
+
+.modal-content.image-converter-preset-selection-modal .image-converter-text-setting-item .setting-item-control {
+	margin-left: 0;
+}
+
+/* Fix global preset mini styling */
+.modal-content.image-converter-preset-selection-modal .image-converter-global-mini-setting {
+	padding: 0;
+	border: none;
+	margin: 0;
+	min-height: auto;
+}
+
+.modal-content.image-converter-preset-selection-modal .image-converter-global-mini-setting .setting-item-control {
+	margin-left: 0;
+}
+
+/* The dropdown is as wide as its preset name, from 120px to 250px, and its setting grows
+   with it, so it never covers the {Variables} button. No position here: Obsidian 1.15+
+   keeps a hidden copy of each dropdown (.is-measuring) that must stay out of the layout */
+.modal-content.image-converter-preset-selection-modal .image-converter-global-mini-setting .dropdown {
+	width: auto;
+	min-width: 120px;
+	max-width: 250px;
+	box-sizing: border-box;
+
+	/* Truncate a longer name with an ellipsis */
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+/* Style the dropdown options to handle long text better */
+.modal-content.image-converter-preset-selection-modal .image-converter-global-mini-setting .dropdown option {
+	white-space: nowrap;
+	padding: 4px 8px;
+	min-width: 120px;
+	width: auto;
+}
+
+.modal-content.image-converter-preset-selection-modal .image-converter-global-mini-setting .setting-item-name {
+	font-size: 1.1em;
+	font-weight: 600;
+	min-width: 30px;
+}
+
+/* Hide setting item borders in compact layout */
+.modal-content.image-converter-preset-selection-modal .image-converter-compact-container .setting-item {
+	border-top: none;
+}
+
+/* Processing Card Layout */
+.image-converter-processing-card {
+	background: var(--background-secondary);
+	border-radius: 8px;
+	border: 1px solid var(--background-modifier-border);
+	overflow: hidden;
+}
+
+.image-converter-processing-card-header {
+	padding: 4px 4px;
+	/* border-bottom: 1px solid var(--background-modifier-border); */
+	background: var(--background-primary);
+	transition: background-color 0.2s ease;
+}
+
+.image-converter-processing-card-header-clickable {
+	cursor: pointer;
+	user-select: none;
+}
+
+.image-converter-processing-card-header-clickable:hover {
+	background: var(--background-modifier-hover);
+}
+
+.image-converter-processing-card-header-content {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 4px;
+}
+
+.image-converter-processing-card-chevron {
+	font-size: 0.535em;
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	color: var(--text-faint);
+	font-weight: 600;
+	min-width: 16px;
+	text-align: center;
+	flex-shrink: 0;
+}
+
+.image-converter-processing-card-content {
+	padding: 10px;
+	overflow: hidden;
+	transition:
+		max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+		opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+		padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	max-height: 500px; /* Large enough to accommodate content */
+	opacity: 1;
+}
+
+.image-converter-processing-preview-text {
+	font-size: 0.735em;
+	color: var(--text-faint);
+	/* font-family: var(--font-monospace); */
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	/* padding: 4px 0; */
+	flex: 1;
+}
+
+/* Grid Layout for 2x2 structure */
+.image-converter-grid-header-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	margin-bottom: 8px;
+}
+
+.image-converter-grid-header {
+	font-weight: 600;
+	color: var(--text-faint);
+	font-size: 0.735em;
+	text-align: left;
+}
+
+.image-converter-grid-component-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	/* margin-bottom: 20px; */
+}
+
+.image-converter-grid-component {
+	min-height: 32px;
+}
+
+/* Dropdown and slider styling for grid components - ensure proper alignment */
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-dropdown-setting,
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-slider-setting {
+	padding: 0;
+	border: none;
+	margin: 0;
+	min-height: auto;
+}
+
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-dropdown-setting .setting-item-control,
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-slider-setting .setting-item-control {
+	margin-left: 0;
+	margin-right: 0;
+	width: 100%;
+	flex: 1;
+}
+
+/* Ensure the dropdown and slider fill their containers and align properly */
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-dropdown-setting .dropdown,
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-slider-setting .slider {
+	width: 100%;
+	margin: 0;
+}
+
+/* Remove any default setting item spacing that could cause misalignment */
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-dropdown-setting .setting-item-info,
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-slider-setting .setting-item-info {
+	display: none;
+}
+
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-dropdown-setting .setting-item-name,
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-slider-setting .setting-item-name {
+	display: none;
+}
+
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-dropdown-setting .setting-item-description,
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-slider-setting .setting-item-description {
+	display: none;
+}
+
+/* Quality header that shows percentage */
+.image-converter-quality-header {
+	font-weight: 600;
+	font-size: 0.735em;
+	color: var(--text-faint);
+}
+
+/* The slider and its value line up with the Resize dropdown beside them:
+   the same 24px height, centred */
+.modal-content.image-converter-preset-selection-modal .image-converter-grid-slider-setting .setting-item-control {
+	min-height: 24px;
+	align-items: center;
+}
+
+/* Legacy styles - keeping for backward compatibility */
+.image-converter-compact-processing {
+	background: var(--background-secondary);
+	border-radius: 8px;
+	padding: 20px;
+	border: 1px solid var(--background-modifier-border);
+}
+
+.image-converter-compact-preview {
+	/* border-radius: 8px;
+    padding: 20px; */
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: flex-start;
+	margin-top: 20px;
+	gap: 16px;
+}
+
+.image-converter-preview-title-compact {
+	font-weight: 600;
+	color: var(--text-normal);
+	margin-bottom: 12px;
+}
+
+.image-converter-preview-content-compact {
+	/* font-family: var(--font-monospace); */
+	font-size: 0.9em;
+	/* padding: 12px; */
+	/* background: var(--background-primary); */
+	/* border-radius: 6px; */
+	/* border: 1px solid var(--background-modifier-border); */
+	color: var(--text-muted);
+}
+
+/* What saving would refuse, or a preview that failed */
+.image-converter-preview-error-compact {
+	color: var(--text-error);
+}
+
+.image-converter-compact-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
+	padding-top: 20px;
+	/* border-top: 1px solid var(--background-modifier-border); */
+}
+
+/* Ensure dropdowns and inputs have proper sizing - made thinner for compact design */
+.image-converter-preset-selection-modal .dropdown,
+.image-converter-preset-selection-modal input[type="text"] {
+	min-height: 24px;
+	height: 24px;
+	font-size: 12px;
+	padding: 2px 8px;
+	border-radius: var(--radius-s);
+	border: 1px solid var(--background-modifier-border);
+	line-height: 1.2;
+	box-sizing: border-box;
+}
+
+.image-converter-preset-selection-modal .dropdown:hover,
+.image-converter-preset-selection-modal input[type="text"]:hover {
+	border-color: var(--background-modifier-border-hover);
+}
+
+.image-converter-preset-selection-modal .dropdown:focus,
+.image-converter-preset-selection-modal input[type="text"]:focus {
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+/* ============================================ */
+/* PRESET SELECTION MODAL - ELEMENT HIDING */
+/* ============================================ */
+
+/* Hide setting name and description elements in preset selection modal */
+.image-converter-preset-selection-modal
+	.image-converter-hide-name-desc
+	.setting-item-name,
+.image-converter-preset-selection-modal
+	.image-converter-hide-name-desc
+	.setting-item-description {
+	display: none;
+}
+
+/* Alternative approach using specific classes for different setting types */
+.image-converter-preset-dropdown-setting .setting-item-name,
+.image-converter-preset-dropdown-setting .setting-item-description,
+.image-converter-text-setting .setting-item-name,
+.image-converter-text-setting .setting-item-description,
+.image-converter-grid-dropdown-setting .setting-item-name,
+.image-converter-grid-dropdown-setting .setting-item-description,
+.image-converter-grid-slider-setting .setting-item-name,
+.image-converter-grid-slider-setting .setting-item-description {
+	display: none;
+}
+
+/* Processing card content visibility states */
+.image-converter-processing-card-content.image-converter-collapsed {
+	max-height: 0;
+	opacity: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+	overflow: hidden;
+}
+
+.image-converter-processing-card-content.image-converter-expanded {
+	max-height: 500px;
+	opacity: 1;
+	padding: 10px;
+}
+
+/* .image-converter-preview-header-compact - margin adjustable as needed */
+/* ============================================ */
+/* RESPONSIVE DESIGN FOR SMALL SCREENS */
+/* ============================================ */
+
+/* Small screens - adjust dropdown layout */
+@media (max-width: 400px) {
+	/* Make the first row stack vertically on very small screens */
+	.image-converter-label-dropdown-row {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.image-converter-preset-dropdown-container {
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.image-converter-group-label {
+		margin-bottom: 4px;
+	}
+
+	/* Reduce padding on very small screens */
+	.image-converter-compact-input-group {
+		padding: 12px;
+	}
+
+	.image-converter-compact-container {
+		padding: 0 8px;
+		gap: 9px;
+	}
+}
+
+/* Medium small screens - keep horizontal but adjust sizing */
+@media (max-width: 500px) and (min-width: 401px) {
+	.image-converter-preset-dropdown-container {
+		min-width: 100px;
+		flex: 1 1 auto;
+	}
+
+	.image-converter-group-label {
+		font-size: 0.9em;
+	}
+}

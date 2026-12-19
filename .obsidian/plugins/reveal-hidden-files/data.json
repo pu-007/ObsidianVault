@@ -1,0 +1,11 @@
+{
+  "showHidden": true,
+  "denyPatterns": [
+    ".git",
+    ".venv",
+    "node_modules",
+    ".obsidian"
+  ],
+  "denyPatternsInitialized": true,
+  "nodeModulesDenyApplied": true
+}
