@@ -26,7 +26,7 @@
   "customMessageOnAutoBackup": false,
   "autoBackupAfterFileChange": false,
   "treeStructure": false,
-  "gitServerPasswordSecret": "",
+  "gitServerPasswordSecret": "gh",
   "refreshSourceControl": true,
   "basePath": "",
   "differentIntervalCommitAndPush": false,

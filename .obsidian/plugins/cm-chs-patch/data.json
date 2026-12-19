@@ -1,4 +1,5 @@
 {
+  "editorPatch": true,
   "useJieba": true,
   "hmm": false,
   "dict": "",
