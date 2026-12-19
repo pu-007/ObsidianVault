@@ -1,5 +1,12 @@
 *.mp4
 *.m4a
 *.xlsx
+*.srt
+*.json
+.obsidian/workspace.json
 .obsidian/workspace-mobile.json
 .obsidian/community-plugins.json
+.obsidian/plugins/*
+.obsidian/themes/Minimal/manifest.json
+.obsidian/themes/Minimal/theme.css
+.obsidian.vimrc
